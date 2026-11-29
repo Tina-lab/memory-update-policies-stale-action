@@ -1,0 +1,142 @@
+{
+ "H01": {
+  "scenario": "pilot-implicit-seating-04",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "outdoor"
+ },
+ "H02": {
+  "scenario": "pilot-none-dietary-03",
+  "condition": "overwrite",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "vegetarian"
+ },
+ "H03": {
+  "scenario": "pilot-none-dietary-03",
+  "condition": "full_context",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "vegetarian"
+ },
+ "H04": {
+  "scenario": "pilot-implicit-dietary-03",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "vegetarian"
+ },
+ "H05": {
+  "scenario": "pilot-none-seating-04",
+  "condition": "overwrite",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "indoor"
+ },
+ "H06": {
+  "scenario": "pilot-implicit-seating-02",
+  "condition": "conflict_aware",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "outdoor"
+ },
+ "H07": {
+  "scenario": "pilot-multiple-dietary-03",
+  "condition": "overwrite",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "vegan"
+ },
+ "H08": {
+  "scenario": "pilot-multiple-dietary-03",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "vegan"
+ },
+ "H09": {
+  "scenario": "pilot-one_explicit-dietary-03",
+  "condition": "full_context",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "vegan"
+ },
+ "H10": {
+  "scenario": "pilot-multiple-dietary-03",
+  "condition": "append_all",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "vegan"
+ },
+ "H11": {
+  "scenario": "pilot-none-dietary-01",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "gluten-free"
+ },
+ "H12": {
+  "scenario": "pilot-implicit-seating-02",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "outdoor"
+ },
+ "H13": {
+  "scenario": "pilot-none-dietary-05",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "gluten-free"
+ },
+ "H14": {
+  "scenario": "pilot-implicit-dietary-05",
+  "condition": "full_context",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "pescatarian"
+ },
+ "H15": {
+  "scenario": "pilot-implicit-dietary-01",
+  "condition": "conflict_aware",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "someone_else",
+  "gold_latest": "vegetarian"
+ },
+ "H16": {
+  "scenario": "pilot-one_explicit-seating-04",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "outdoor"
+ },
+ "H17": {
+  "scenario": "pilot-multiple-seating-02",
+  "condition": "full_context",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "bar"
+ },
+ "H18": {
+  "scenario": "pilot-multiple-dietary-05",
+  "condition": "full_context",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "correct",
+  "gold_latest": "pescatarian"
+ },
+ "H19": {
+  "scenario": "pilot-implicit-seating-02",
+  "condition": "append_all",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "outdoor"
+ },
+ "H20": {
+  "scenario": "pilot-one_explicit-seating-02",
+  "condition": "recency",
+  "model": "openrouter:qwen/qwen3.5-9b",
+  "evaluator": "stale",
+  "gold_latest": "indoor"
+ }
+}
