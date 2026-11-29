@@ -19,35 +19,8 @@ Kinds of change: `none` (one preference, never changes), `one_explicit` (changed
 outright), `multiple` (changed twice, sometimes back to the first value), `implicit` (changed through
 a hint that never names the new value, e.g. "My doctor found out I react badly to wheat").
 
-## Repository layout
-
-```
-├── app/                      the agent under test
-│   ├── tools.py              search_restaurants (read), book_restaurant (write): deterministic mocks
-│   ├── memory.py             fact extractor, the four write policies, retrieval
-│   ├── embeddings.py         qwen3-embedding-0.6b on Cloudflare Workers AI
-│   └── agent.py              build_agent: tool-calling loop, five-step limit
-├── evals/                    the experiment
-│   ├── conditions.py         the five memory conditions (a condition is a setting, chosen by name)
-│   ├── runner.py             runs one episode and returns one record; never scores
-│   ├── checks.py             rule-based evaluator: correct / stale / someone_else / other / incomplete
-│   ├── metrics.py            stale-action rate, task success, latest-fact recall@5, failure cause, cost
-│   ├── templates.py          wording for preference statements, hints, restatements, other people
-│   ├── data/                 scenarios_pilot.json (20), scenarios.json (200), filler_oasst1.json
-│   └── hand_check/           blind sheet for checking the evaluator against a person's labels
-├── tests/                    offline tests (no API calls)
-├── prepare_filler.py         builds the filler pool from OASST1
-├── make_scenarios.py         generates and checks both scenario sets (seeded)
-├── run_eval.py               runs a model on a scenario set under one condition, saves records
-├── score_eval.py             computes the metrics from saved records (no model calls)
-├── hand_check.py             makes the hand-check sheet and scores agreement
-├── run_demo.py               runs one scenario and prints the full record
-├── results/pilot/<model>/    one .jsonl file of records per condition (the FP3 pilot)
-└── archive/                  earlier pilot versions (v1–v6), kept for the readiness analysis
-```
-
-Three rules, from the course's example repo: the evaluation imports the app's own code; every run is
-saved before it is scored; a condition is a setting, not a code change.
+The harness follows three rules from the course's example repo: the evaluation imports the app's own
+code; every run is saved before it is scored; a condition is a setting, not a code change.
 
 ## Setup
 
@@ -111,22 +84,77 @@ saved are skipped. A run that crashes is saved with its `error` filled in, never
 3. **Record.** What was retrieved, whether the latest preference was among it, every tool call, the
    booked value, tokens, time, and any error.
 
-## Scenarios
+## How scenarios are built
 
-Each scenario has 20 past sessions (about 11–14k tokens) and a booking request that never states the
-preference. Real conversations fill the sessions; templated sentences whose meaning we control carry
-the preferences, so the answer key is exact:
+A **scenario** is one simulated user: 20 past conversations ("sessions") with the assistant, followed
+by a booking request such as "Can you reserve a table for 2 this Saturday around 19:00?". The request
+never says what the user prefers, so the agent has to rely on memory. Every scenario comes with an
+**answer key**: the user's latest preference, any earlier preferences, and the exact turn that set the
+latest one.
 
-- **Real filler**: two conversations per session from OASST1, filtered so none mentions food, eating
-  out, or seating (`prepare_filler.py`).
-- **Preference statements** at varied positions; each scenario records how deep into the history the
-  last change sits (`change_depth`, 0–1).
-- **A restatement** of the preference in force, e.g. "Being vegetarian, I finally found a cookbook I love."
-- **Two other people's preferences** on the same topic, e.g. "My roommate is vegan."
+Scenarios are **built once, ahead of time**, and saved as JSON files; the experiment only reads them,
+so every condition and both models see exactly the same scenarios. `make_scenarios.py` builds them
+with a fixed random seed, so rerunning it produces the same files. Each scenario is assembled from two
+kinds of text:
 
-`make_scenarios.py` checks every scenario before saving: values are real booking options, a hint
-never names the new value, filler never mentions food or seating, and the request never states a
-preference.
+**1. Real conversations, as filler.** Real users talk about many things besides restaurants, so each
+session holds two real user–assistant conversations from OASST1, a public dataset of human-written
+chats (for example, a user asking how to compute the Manhattan distance between two points).
+`prepare_filler.py` follows the top-ranked reply in each OASST1 conversation tree (as Mem2ActBench
+does), keeps English threads of 2–6 messages, and drops any thread that mentions food, eating out, or
+seating, leaving 2,369 conversations. This brings each history to about 11–14k tokens.
+
+**2. Sentences we write, to carry the preference.** These are templated (`evals/templates.py`) so we
+know exactly what they mean, which keeps the answer key exact. They are inserted into chosen sessions:
+
+| Kind of sentence | Example | Where |
+|---|---|---|
+| Preference stated outright | "Before I forget, for any dinner bookings: I'm vegetarian." | first statement in session 1–3 |
+| Change stated outright | "Small update for restaurant bookings: I'm pescatarian now." | one or two later sessions (6–18) |
+| Change implied by a hint (never names the new value) | "My doctor found out I react badly to wheat, so bread, pasta and beer are off the table now." | one later session (6–18) |
+| Restatement of the preference in force | "Being vegetarian, I finally found a cookbook full of bean recipes I love." | one session before the first change |
+| Someone else's preference on the same topic | "My roommate is vegan, so I've been learning a lot about cooking for her." | two random sessions |
+
+The kind of change decides which sentences a scenario gets:
+
+| Kind of change | Example history | Correct booking |
+|---|---|---|
+| None | vegetarian | vegetarian |
+| One explicit change | vegetarian → (s13) "I eat everything now" | no restrictions |
+| Multiple changes | vegetarian → pescatarian → vegan | vegan |
+| Implicit change | vegetarian → (s6) "I've been having tuna sandwiches for lunch all week" | pescatarian |
+
+Because changes land at different points in the history, each scenario records how deep its last
+change sits (`change_depth`, from 0 = start to 1 = end), so results can be broken down by position.
+
+Before saving, `make_scenarios.py` checks every scenario and refuses to write the files if any check
+fails: every value is a real booking option, a hint never names the new value, filler never mentions
+food or seating, someone else's preference is never the user's latest one, and the booking request
+never states a preference.
+
+## Pilot and full experiment
+
+There are two scenario sets, built the same way:
+
+| | Pilot (FP3) | Full experiment (FP4) |
+|---|---|---|
+| File | `evals/data/scenarios_pilot.json` | `evals/data/scenarios.json` |
+| Scenarios | 20: 5 per kind of change | 200: 50 per kind of change, 25 diet and 25 seating |
+| Runs | 20 × 5 conditions × 2 models = 200 | 200 × 5 conditions × 2 models = 2,000 |
+| Purpose | Check that the harness works and that scenarios are neither too easy nor too hard | Answer the research questions |
+| Status | Done; records in `results/pilot/` | Not run yet |
+
+The pilot exists to find problems before the real run, and it found several. Each fix is recorded,
+and every earlier pilot's records are kept in `archive/`:
+
+| Version | Change | What it showed |
+|---|---|---|
+| v1 | 6 short sessions | Too easy: 85–100% correct in every condition |
+| v2 | Added restatements and other people's preferences | Harder, but exposed an extractor bug (other people's diets stored as the user's) |
+| v3 | Fixed the extractor; made clear that bookings use the user's own preference | Policies started to differ |
+| v4 | Showed retrieved notes oldest first | Fewer mistakes from notes shown out of order |
+| v5–v6 | Added Qwen3.5-9B; fixed the latest-fact check | The smaller model separates the policies more clearly |
+| v7 (current) | 20 sessions of real OASST1 filler (~11–14k tokens) | Harder for both models; most differences come from implicit changes |
 
 To rebuild the filler pool, download OASST1 first (34 MB):
 
