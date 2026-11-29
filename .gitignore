@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+results/*/failures.csv
+stores/demo*/
+data_raw/
+stores/
+archive/stores_*/
+logs/

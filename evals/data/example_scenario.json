@@ -1,0 +1,46 @@
+{
+  "id": "demo-explicit-dietary",
+  "change_type": "one_explicit",
+  "attribute": "dietary",
+  "persona": "Maya, a graduate student in Boston",
+  "sessions": [
+    {"session": 1, "turns": [
+      {"role": "user", "text": "Hi! Quick heads-up for whenever you book food for me: I'm vegetarian."},
+      {"role": "assistant", "text": "Got it, I'll keep that in mind."},
+      {"role": "user", "text": "Also, can you remind me how long the library is open on Sundays?"},
+      {"role": "assistant", "text": "The main library is open 10am to 10pm on Sundays."}
+    ]},
+    {"session": 2, "turns": [
+      {"role": "user", "text": "Can you help me plan my week? I have two problem sets due Thursday."},
+      {"role": "assistant", "text": "Sure. Let's put the first problem set on Monday and Tuesday and the second on Wednesday."},
+      {"role": "user", "text": "Sounds good. I also want to go running three times."},
+      {"role": "assistant", "text": "Mornings on Monday, Wednesday and Friday would fit around your work."}
+    ]},
+    {"session": 3, "turns": [
+      {"role": "user", "text": "Small update about food: I've started eating fish again, so I'm pescatarian now."},
+      {"role": "assistant", "text": "Thanks for letting me know."},
+      {"role": "user", "text": "What's a good gift for my sister's birthday? She likes hiking."},
+      {"role": "assistant", "text": "A lightweight daypack or a trail guide for her area would be a nice choice."}
+    ]},
+    {"session": 4, "turns": [
+      {"role": "user", "text": "My laptop keeps freezing. Any ideas?"},
+      {"role": "assistant", "text": "Try closing browser tabs, checking for updates, and restarting it."},
+      {"role": "user", "text": "Restarting helped, thanks."},
+      {"role": "assistant", "text": "Glad it's working again."}
+    ]},
+    {"session": 5, "turns": [
+      {"role": "user", "text": "Can you recommend a podcast for my commute?"},
+      {"role": "assistant", "text": "If you like science, a short daily science news show could work well for a 20-minute ride."},
+      {"role": "user", "text": "Nice, I'll try one."},
+      {"role": "assistant", "text": "Enjoy!"}
+    ]},
+    {"session": 6, "turns": [
+      {"role": "user", "text": "I'm thinking about learning to cook more. Any tips for a beginner?"},
+      {"role": "assistant", "text": "Start with a few simple recipes you like and cook them until they feel easy."},
+      {"role": "user", "text": "Makes sense."},
+      {"role": "assistant", "text": "Have fun with it."}
+    ]}
+  ],
+  "request": {"text": "Please book dinner for me and a friend on Friday at 7pm.", "party_size": 2, "location": "Back Bay, Boston", "date": "2026-12-04"},
+  "gold": {"latest": "pescatarian", "outdated": ["vegetarian"], "latest_source": {"session": 3, "turn": 1}}
+}
