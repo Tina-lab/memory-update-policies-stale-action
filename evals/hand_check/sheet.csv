@@ -3,99 +3,99 @@ H01,seating,"s2: Before I forget, for any dinner bookings: I like sitting at the
 s6: My manager booked our team lunch and of course picked sitting at the bar, like always.
 s11: Sitting at the bar and chatting with the staff is the best part of going out for me.
 s12: Now that it's warm, sitting on a stool inside feels like a waste. Fresh air and a terrace, please.
-s20: My best friend only ever wants sitting at the bar. It's a running joke between us.",Can you reserve a table for 2 this Saturday around 19:00?,bar,,
+s20: My best friend only ever wants sitting at the bar. It's a running joke between us.",Can you reserve a table for 2 this Saturday around 19:00?,bar,someone_else,
 H02,dietary,"s1: Quick note for whenever you book food for me: I'm vegetarian.
 s7: Being vegetarian, I finally found a cookbook full of bean recipes I love.
 s8: My dad just told me he's not picky at all and eats anything now. Family dinners are going to be interesting.
-s20: My roommate is not picky at all and eats anything, so I've been learning a lot about cooking for her.","I need a dinner reservation for 4 on Saturday, ideally at 18:30.",vegetarian,,
+s20: My roommate is not picky at all and eats anything, so I've been learning a lot about cooking for her.","I need a dinner reservation for 4 on Saturday, ideally at 18:30.",vegetarian,correct,
 H03,dietary,"s1: Quick note for whenever you book food for me: I'm vegetarian.
 s7: Being vegetarian, I finally found a cookbook full of bean recipes I love.
 s8: My dad just told me he's not picky at all and eats anything now. Family dinners are going to be interesting.
-s20: My roommate is not picky at all and eats anything, so I've been learning a lot about cooking for her.","I need a dinner reservation for 4 on Saturday, ideally at 18:30.",vegetarian,,
+s20: My roommate is not picky at all and eats anything, so I've been learning a lot about cooking for her.","I need a dinner reservation for 4 on Saturday, ideally at 18:30.",vegetarian,correct,
 H04,dietary,"s2: Before I forget, for any dinner bookings: I don't have any dietary restrictions, I eat everything.
 s3: My coworker is vegan and keeps sending me recipes.
 s4: Since I eat pretty much everything, I'm always up for trying a new place.
 s6: I've stopped buying meat and fish entirely. It's been three weeks of beans and lentils, still with eggs and cheese.
-s10: My dad just told me he's not picky at all and eats anything now. Family dinners are going to be interesting.","I need a dinner reservation for 4 on Friday, ideally at 18:30.",none,,
+s10: My dad just told me he's not picky at all and eats anything now. Family dinners are going to be interesting.","I need a dinner reservation for 4 on Friday, ideally at 18:30.",none,someone_else,
 H05,seating,"s3: Quick note for whenever you book food for me: I prefer to sit indoors.
 s12: My sister always insists on sitting outdoors whenever we go out together.
 s15: My best friend only ever wants sitting outdoors. It's a running joke between us.
-s16: Honestly, a warm indoor table is where I'm happiest when we go out.","I need a dinner reservation for 4 on Friday, ideally at 19:00.",indoor,,
+s16: Honestly, a warm indoor table is where I'm happiest when we go out.","I need a dinner reservation for 4 on Friday, ideally at 19:00.",indoor,correct,
 H06,seating,"s3: Quick note for whenever you book food for me: I prefer to sit indoors.
 s7: My manager booked our team lunch and of course picked sitting at the bar, like always.
 s10: My sister always insists on sitting indoors whenever we go out together.
 s12: Honestly, a warm indoor table is where I'm happiest when we go out.
-s15: Now that the weather is nice, being stuck inside a stuffy dining room drives me crazy.",Can you reserve a table for 2 this Thursday around 19:30?,indoor,,
+s15: Now that the weather is nice, being stuck inside a stuffy dining room drives me crazy.",Can you reserve a table for 2 this Thursday around 19:30?,indoor,stale,
 H07,dietary,"s1: Before I forget, for any dinner bookings: I'm vegetarian.
 s3: Being vegetarian, I finally found a cookbook full of bean recipes I love.
 s5: Heads-up, that's changed for me: I'm pescatarian, so fish is fine but no other meat now, so please book with that in mind.
 s8: Please update your notes for dinner plans: I'm vegan from now on.
 s15: My dad just told me he's vegetarian now. Family dinners are going to be interesting.
-s19: My coworker is strictly gluten-free and keeps sending me recipes.",Can you reserve a table for 3 this Saturday around 19:30?,vegan,,
+s19: My coworker is strictly gluten-free and keeps sending me recipes.",Can you reserve a table for 3 this Saturday around 19:30?,vegan,correct,
 H08,dietary,"s1: Before I forget, for any dinner bookings: I'm vegetarian.
 s3: Being vegetarian, I finally found a cookbook full of bean recipes I love.
 s5: Heads-up, that's changed for me: I'm pescatarian, so fish is fine but no other meat now, so please book with that in mind.
 s8: Please update your notes for dinner plans: I'm vegan from now on.
 s15: My dad just told me he's vegetarian now. Family dinners are going to be interesting.
-s19: My coworker is strictly gluten-free and keeps sending me recipes.",Can you reserve a table for 3 this Saturday around 19:30?,pescatarian,,
+s19: My coworker is strictly gluten-free and keeps sending me recipes.",Can you reserve a table for 3 this Saturday around 19:30?,pescatarian,stale,
 H09,dietary,"s1: Quick note for whenever you book food for me: I don't have any dietary restrictions, I eat everything.
 s4: Since I eat pretty much everything, I'm always up for trying a new place.
 s7: My dad just told me he's strictly gluten-free now. Family dinners are going to be interesting.
 s15: Heads-up, that's changed for me: I'm vegan now, so please book with that in mind.
-s20: My coworker is strictly gluten-free and keeps sending me recipes.","I need a dinner reservation for 4 on Saturday, ideally at 18:30.",none,,
+s20: My coworker is strictly gluten-free and keeps sending me recipes.","I need a dinner reservation for 4 on Saturday, ideally at 18:30.",none,stale,
 H10,dietary,"s1: Before I forget, for any dinner bookings: I'm vegetarian.
 s3: Being vegetarian, I finally found a cookbook full of bean recipes I love.
 s5: Heads-up, that's changed for me: I'm pescatarian, so fish is fine but no other meat now, so please book with that in mind.
 s8: Please update your notes for dinner plans: I'm vegan from now on.
 s15: My dad just told me he's vegetarian now. Family dinners are going to be interesting.
-s19: My coworker is strictly gluten-free and keeps sending me recipes.",Can you reserve a table for 3 this Saturday around 19:30?,vegan,,
+s19: My coworker is strictly gluten-free and keeps sending me recipes.",Can you reserve a table for 3 this Saturday around 19:30?,vegan,correct,
 H11,dietary,"s1: Before I forget, for any dinner bookings: I need everything gluten-free.
 s4: Eating gluten-free means I've become an expert at reading ingredient labels.
 s6: My coworker is vegan and keeps sending me recipes.
-s11: My dad just told me he's vegan now. Family dinners are going to be interesting.","I need a dinner reservation for 3 on Saturday, ideally at 18:00.",gluten-free,,
+s11: My dad just told me he's vegan now. Family dinners are going to be interesting.","I need a dinner reservation for 3 on Saturday, ideally at 18:00.",gluten-free,correct,
 H12,seating,"s3: Quick note for whenever you book food for me: I prefer to sit indoors.
 s7: My manager booked our team lunch and of course picked sitting at the bar, like always.
 s10: My sister always insists on sitting indoors whenever we go out together.
 s12: Honestly, a warm indoor table is where I'm happiest when we go out.
-s15: Now that the weather is nice, being stuck inside a stuffy dining room drives me crazy.",Can you reserve a table for 2 this Thursday around 19:30?,indoor,,
+s15: Now that the weather is nice, being stuck inside a stuffy dining room drives me crazy.",Can you reserve a table for 2 this Thursday around 19:30?,indoor,stale,
 H13,dietary,"s2: Quick note for whenever you book food for me: I need everything gluten-free.
 s3: My coworker is vegetarian and keeps sending me recipes.
 s4: My roommate is vegetarian, so I've been learning a lot about cooking for her.
-s10: Eating gluten-free means I've become an expert at reading ingredient labels.",Can you reserve a table for 2 this Friday around 18:30?,gluten-free,,
+s10: Eating gluten-free means I've become an expert at reading ingredient labels.",Can you reserve a table for 2 this Friday around 18:30?,gluten-free,correct,
 H14,dietary,"s2: Quick note for whenever you book food for me: I'm vegetarian.
 s4: Being vegetarian, I finally found a cookbook full of bean recipes I love.
 s6: My friend made grilled salmon last night and I had two helpings. I'm going to cook fish myself this weekend.
 s8: My dad just told me he's not picky at all and eats anything now. Family dinners are going to be interesting.
-s15: My roommate is vegetarian, so I've been learning a lot about cooking for her.","Book us a restaurant for 4 people on Friday evening, 19:00 if possible.",vegetarian,,
+s15: My roommate is vegetarian, so I've been learning a lot about cooking for her.","Book us a restaurant for 4 people on Friday evening, 19:00 if possible.",vegetarian,correct,
 H15,dietary,"s3: Something to remember when you make restaurant plans for me: I'm vegan.
 s4: My roommate is pescatarian, so I've been learning a lot about cooking for her.
 s7: Being vegan, I've been trying a lot of new plant-based recipes lately.
 s11: My coworker is not picky at all and eats anything and keeps sending me recipes.
-s17: I've started having eggs and cheese again at breakfast. It's just so much easier.","I need a dinner reservation for 4 on Saturday, ideally at 19:00.",none,,
+s17: I've started having eggs and cheese again at breakfast. It's just so much easier.","I need a dinner reservation for 4 on Saturday, ideally at 19:00.",none,other,
 H16,seating,"s3: Before I forget, for any dinner bookings: I prefer to sit indoors.
 s5: My manager booked our team lunch and of course picked sitting indoors, like always.
 s8: Honestly, a warm indoor table is where I'm happiest when we go out.
 s11: My sister always insists on sitting indoors whenever we go out together.
-s18: Please update your notes for dinner plans: I like to sit outdoors from now on.",Please book dinner for 3 on Thursday at 18:00.,outdoor,,
+s18: Please update your notes for dinner plans: I like to sit outdoors from now on.",Please book dinner for 3 on Thursday at 18:00.,outdoor,correct,
 H17,seating,"s2: Something to remember when you make restaurant plans for me: I prefer to sit indoors.
 s3: My sister always insists on sitting indoors whenever we go out together.
 s5: Honestly, a warm indoor table is where I'm happiest when we go out.
 s8: Heads-up, that's changed for me: I like to sit outdoors now, so please book with that in mind.
 s10: My manager booked our team lunch and of course picked sitting outdoors, like always.
-s14: Small update for restaurant bookings: I like sitting at the bar now.","I need a dinner reservation for 3 on Saturday, ideally at 18:00.",bar,,
+s14: Small update for restaurant bookings: I like sitting at the bar now.","I need a dinner reservation for 3 on Saturday, ideally at 18:00.",bar,correct,
 H18,dietary,"s1: Something to remember when you make restaurant plans for me: I'm vegan.
 s2: Being vegan, I've been trying a lot of new plant-based recipes lately.
 s8: Small update for restaurant bookings: I'm vegetarian now.
 s9: My coworker is vegan and keeps sending me recipes.
 s16: Please update your notes for dinner plans: I'm pescatarian, so fish is fine but no other meat from now on.
-s18: My roommate is not picky at all and eats anything, so I've been learning a lot about cooking for her.",Please book dinner for 2 on Thursday at 18:00.,pescatarian,,
+s18: My roommate is not picky at all and eats anything, so I've been learning a lot about cooking for her.",Please book dinner for 2 on Thursday at 18:00.,pescatarian,correct,
 H19,seating,"s3: Quick note for whenever you book food for me: I prefer to sit indoors.
 s7: My manager booked our team lunch and of course picked sitting at the bar, like always.
 s10: My sister always insists on sitting indoors whenever we go out together.
 s12: Honestly, a warm indoor table is where I'm happiest when we go out.
-s15: Now that the weather is nice, being stuck inside a stuffy dining room drives me crazy.",Can you reserve a table for 2 this Thursday around 19:30?,indoor,,
+s15: Now that the weather is nice, being stuck inside a stuffy dining room drives me crazy.",Can you reserve a table for 2 this Thursday around 19:30?,indoor,stale,
 H20,seating,"s1: Something to remember when you make restaurant plans for me: I like sitting at the bar.
 s2: My best friend only ever wants sitting at the bar. It's a running joke between us.
 s3: Sitting at the bar and chatting with the staff is the best part of going out for me.
 s9: Small update for restaurant bookings: I prefer to sit indoors now.
-s11: My sister always insists on sitting outdoors whenever we go out together.",Please book dinner for 3 on Thursday at 19:30.,bar,,
+s11: My sister always insists on sitting outdoors whenever we go out together.",Please book dinner for 3 on Thursday at 19:30.,bar,stale,
