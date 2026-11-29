@@ -1,10 +1,10 @@
-"""The text the scenario generator draws from: preference statements, implicit cues, filler sessions,
-personas and booking requests.
+"""The text the scenario generator draws from: preference statements, implicit cues, restatements,
+other people's preferences, personas and booking requests. (Filler conversations are real ones from
+OASST1, built by prepare_filler.py into evals/data/filler_oasst1.json; they are not here.)
 
 Rules the templates follow, which make_scenarios.py also checks:
 - An explicit statement names the value outright. An implicit cue only implies it, and never uses
   the option's own word (no "pescatarian", "vegan", "outdoor", ...).
-- Filler never mentions food, eating out, or seating, so it cannot leak or contradict a preference.
 - A booking request never states the preference.
 """
 
@@ -124,75 +124,6 @@ MULTIPLE = {
         ("outdoor", "bar", "outdoor"),               # revert
     ],
 }
-
-# ---------- filler: four-turn exchanges with no food or seating content ----------
-
-FILLER = [
-    ["Can you help me plan my week? I have two problem sets due Thursday.",
-     "Sure. Put the first problem set on Monday and Tuesday and the second on Wednesday.",
-     "Sounds good. I also want to go running three times.",
-     "Mornings on Monday, Wednesday and Friday would fit around your work."],
-    ["My laptop keeps freezing when I have a lot of tabs open. Any ideas?",
-     "Try closing unused tabs, checking for system updates, and restarting it.",
-     "Restarting helped. I'll keep an eye on it.",
-     "Good. If it keeps happening, check how full the disk is."],
-    ["Can you recommend a podcast for my commute? It's about twenty minutes on the train.",
-     "A short daily science news show would fit a twenty-minute ride well.",
-     "Nice. I usually like history too.",
-     "Then a narrative history podcast with short episodes could be a good second option."],
-    ["What's a good gift for my sister's birthday? She loves hiking.",
-     "A lightweight daypack or a trail guide for her area would be thoughtful.",
-     "She already has a daypack. Maybe the guide.",
-     "A guide plus a nice water bottle would make a good set."],
-    ["I'm trying to read more. I finished two novels last month.",
-     "That's a great pace. Do you want suggestions in a particular genre?",
-     "Mostly mystery, but I'd like to try some science fiction.",
-     "A classic short science fiction collection is an easy way to start."],
-    ["How do I write a good cover letter for a research assistant position?",
-     "Open with why that lab's work interests you, then connect two of your experiences to it.",
-     "I worked on a data cleaning project last summer. Should I mention it?",
-     "Yes. Describe what you did and what you learned in two or three sentences."],
-    ["I'm moving apartments next month. What should I do first?",
-     "Book movers or a van early, then start packing things you rarely use.",
-     "I have a lot of books. That's going to be heavy.",
-     "Use small boxes for books so each one stays easy to lift."],
-    ["Can you explain the difference between a Roth IRA and a traditional IRA?",
-     "With a Roth you pay tax now and withdraw tax-free later. With a traditional one you deduct now and pay tax later.",
-     "I'm a student with low income right now.",
-     "Then a Roth is often the better fit, since your current tax rate is low."],
-    ["I want to get better at public speaking. I have a presentation in two weeks.",
-     "Practice out loud three or four times, and record yourself once to watch it back.",
-     "I tend to talk too fast when I'm nervous.",
-     "Mark a few pause points in your notes and take a breath at each one."],
-    ["My plant's leaves are turning yellow. It's a pothos.",
-     "Yellow leaves on a pothos usually mean too much water. Let the soil dry out between waterings.",
-     "I've been watering it every two days.",
-     "Try once a week and check that the pot drains well."],
-    ["How can I sleep better? I've been staying up too late.",
-     "Keep the same bedtime every night and put your phone away thirty minutes before.",
-     "I usually scroll in bed.",
-     "Charging the phone across the room makes that much easier to stop."],
-    ["I'm thinking of learning the guitar. Is it hard to start as an adult?",
-     "Not at all. Fifteen minutes a day of chords and simple songs goes a long way.",
-     "I have an old acoustic guitar at my parents' place.",
-     "Get it restrung and tuned, and you're ready to go."],
-    ["Can you help me make a budget? I spend too much on subscriptions.",
-     "List every subscription with its monthly cost, then cancel the ones you used least last month.",
-     "I have four streaming services.",
-     "Keeping one or two and rotating the others month to month saves a lot."],
-    ["I need to email my professor about an extension. How should I phrase it?",
-     "Be brief: say what you need, why, and propose a new date.",
-     "I was sick for most of last week.",
-     "Mention that, ask for three extra days, and offer to share a doctor's note if needed."],
-    ["What's a good way to learn basic Spanish before a trip in the summer?",
-     "A daily app lesson plus one conversation practice a week works well.",
-     "I took two years in high school but forgot most of it.",
-     "Then a review course will bring it back faster than starting from zero."],
-    ["My bike chain keeps slipping when I change gears.",
-     "It may need cleaning and oil, or the derailleur may need a small adjustment.",
-     "I haven't oiled it in a year.",
-     "Start with a clean and oil. That often fixes it on its own."],
-]
 
 PERSONAS = [
     "Maya, a graduate student in Boston", "Jordan, a software engineer in Seattle",
