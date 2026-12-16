@@ -1,12 +1,18 @@
-"""The text the scenario generator draws from: preference statements, implicit cues, restatements,
-other people's preferences, personas and booking requests. (Filler conversations are real ones from
-OASST1, built by prepare_filler.py into evals/data/filler_oasst1.json; they are not here.)
+"""The text the scenario generator draws from: preference statements, implicit cues, competing
+statements (outdated restatements, other people's preferences, context-specific preferences),
+personas and booking requests. (Filler conversations are real ones from OASST1, built by
+prepare_filler.py into evals/data/filler_oasst1.json; they are not here.)
 
 Rules the templates follow, which make_scenarios.py also checks:
-- An explicit statement names the value outright. An implicit cue only implies it, and never uses
-  the option's own word (no "pescatarian", "vegan", "outdoor", ...).
+- An explicit statement names the value outright.
+- An implicit cue states a lasting change ("from now on", "for good", "anymore") and implies the new
+  value unambiguously, but never uses the option's own word (no "pescatarian", "upscale", "text", ...).
+  FP3's hand check found that a one-off event ("I had two helpings of salmon") was not a clear change,
+  so every cue now describes a decision or a lasting constraint, not a single meal.
 - A booking request never states the preference.
 """
+
+ATTRIBUTES = ("dietary", "seating", "time", "budget", "communication")
 
 # ---------- explicit statements ----------
 # {v} is filled with the value's phrase below.
@@ -38,70 +44,110 @@ PHRASE = {
         "outdoor": "I like to sit outdoors",
         "bar": "I like sitting at the bar",
     },
+    "time": {
+        "early": "I like to eat early, around 17:30",
+        "standard": "I like a standard dinner time, around 19:00",
+        "late": "I like to eat late, around 20:30",
+    },
+    "budget": {
+        "budget": "I'm on a budget, so I want cheap places",
+        "moderate": "I like moderate, mid-range prices",
+        "upscale": "I like upscale, high-end places",
+    },
+    "communication": {
+        "email": "I want booking confirmations by email",
+        "text": "I want booking confirmations by text",
+        "phone": "I want booking confirmations by phone",
+    },
 }
 
-# ---------- implicit cues: (from, to) -> statements that imply the change without naming it ----------
+# ---------- implicit cues: (from, to) -> statements that imply a lasting change without naming it ----------
 
 IMPLICIT = {
     "dietary": {
         ("vegetarian", "pescatarian"): [
-            "My friend made grilled salmon last night and I had two helpings. I'm going to cook fish myself this weekend.",
-            "I've been having tuna sandwiches for lunch all week and honestly I've missed them.",
+            "I've started eating fish again and I'm keeping it that way: salmon and shrimp are back for good, though I still won't touch any other meat.",
+            "I've decided to add seafood back to my diet for good. Still no red meat or poultry, ever.",
         ],
         ("vegetarian", "vegan"): [
-            "I've cut out cheese, milk and eggs completely this month and I feel great.",
-            "I finally gave away all the dairy in my fridge. Oat milk and tofu from here on.",
+            "I've cut out dairy and eggs for good, on top of meat and fish. Only plant-based food for me from now on.",
+            "No more cheese, milk, eggs or honey for me, ever. I'm fully plant-based from now on.",
         ],
         ("vegan", "vegetarian"): [
-            "I've started having eggs and cheese again at breakfast. It's just so much easier.",
-            "I caved and had a big slice of cheese pizza last week, and I'm keeping dairy around now.",
+            "I'm adding eggs and cheese back into my diet for good. Still no meat or fish, though.",
+            "I've decided dairy and eggs are back on the menu for me from now on, but meat and fish stay out.",
         ],
         ("pescatarian", "vegetarian"): [
-            "After that documentary on overfishing I haven't touched fish or seafood, and I'm not going back.",
-            "I've stopped eating shrimp and fish entirely. Beans and veggies are fine by me.",
+            "I've stopped eating fish and seafood for good. Eggs and dairy are still fine, just no meat or fish of any kind.",
+            "After that documentary on overfishing I'm done with fish and shrimp for good. I still eat eggs and cheese.",
         ],
         ("none", "gluten-free"): [
-            "My doctor found out I react badly to wheat, so bread, pasta and beer are off the table now.",
-            "I got tested and it's celiac disease. No more wheat, barley or rye for me.",
+            "My doctor diagnosed me with celiac disease, so wheat, barley and rye are off my plate for good.",
+            "I got tested and it's celiac disease. From now on I can't have any wheat, barley or rye.",
         ],
         ("gluten-free", "none"): [
-            "Turns out my stomach issues weren't about gluten at all. I had a huge bowl of pasta yesterday and felt fine.",
-            "The allergist cleared me, so I'm back to eating bread and everything else.",
+            "The allergist cleared me, so I don't need to avoid wheat anymore. I'm back to eating absolutely anything.",
+            "Turns out my stomach issues were never about wheat. From now on there's nothing I avoid, I'll eat anything.",
         ],
         ("vegetarian", "none"): [
-            "I had a burger at the barbecue last weekend, my first in years, and I've been eating chicken again since.",
-            "I've gone back to eating meat. Steak night with my roommates is a thing again.",
+            "I've gone back to eating meat for good. Steak, chicken, fish, I'll eat anything again.",
+            "I've decided to start eating meat again, so from now on there's nothing I avoid.",
         ],
         ("none", "vegetarian"): [
-            "I've stopped buying meat and fish entirely. It's been three weeks of beans and lentils, still with eggs and cheese.",
-            "I decided to give up meat and fish for good, though I still have dairy and eggs.",
+            "I've given up meat and fish for good, though I still eat eggs and dairy.",
+            "From now on I don't eat meat or fish at all. Eggs and cheese are still fine.",
         ],
     },
     "seating": {
         ("outdoor", "indoor"): [
-            "Last time we ate on a patio I was shivering the whole meal. I'm done with eating outside until spring.",
-            "My allergies have been terrible outside lately, so I'd rather stay in where it's climate controlled.",
+            "My allergies flare up badly in the open air, so from now on I want a table inside, out of the weather.",
+            "I'm done eating on patios for good. Seat me inside the dining room from now on.",
         ],
         ("indoor", "outdoor"): [
-            "Now that the weather is nice, being stuck inside a stuffy dining room drives me crazy.",
-            "I've been craving fresh air with every meal. Patios and terraces all the way.",
+            "I've decided I want fresh air whenever I eat out. Patio or terrace tables from now on.",
+            "Stuffy dining rooms give me headaches now, so from now on I want to eat out on the terrace.",
         ],
         ("bar", "indoor"): [
-            "Perching on stools at the counter has been killing my back. A proper table with a real chair is what I need now.",
-            "I could barely hear my friend over the noise right by the bartender last week. A regular table inside from now on.",
+            "My back can't handle high stools anymore. A regular table inside the dining room from now on.",
+            "I'm done sitting at the counter for good. Give me a proper table in the dining room from now on.",
         ],
         ("indoor", "bar"): [
-            "Regular tables feel so formal to me lately. I'd much rather perch on a stool and chat with the bartender.",
-            "I've gotten really into watching bartenders work. Sitting right at the counter is the best part of going out now.",
+            "From now on I'd rather sit up at the counter chatting with the bartender than at a regular table.",
+            "I've decided counter stools by the bartender are my thing from now on, so no more regular tables for me.",
         ],
         ("outdoor", "bar"): [
-            "Patios are too windy for me these days. I'd rather be up at the counter watching the drinks get made.",
+            "Patios are too cold and windy for me now, so from now on seat me up at the counter by the bartender.",
         ],
         ("bar", "outdoor"): [
-            "Now that it's warm, sitting on a stool inside feels like a waste. Fresh air and a terrace, please.",
+            "I'm done with stools at the counter. From now on I want a table out in the fresh air on the patio.",
         ],
     },
+    "time": {
+        ("early", "late"): ["My new job keeps me at work until 19:30, so from now on I can't make dinner before 20:00."],
+        ("late", "early"): ["I'm a new parent and asleep by 21:00 now, so from now on dinner has to start by 17:30."],
+        ("early", "standard"): ["My shift now ends at 17:30, so I can't make dinner before 18:30 anymore, but I don't want to eat after 19:30 either."],
+        ("standard", "early"): ["I'm training for a marathon and in bed by 20:30 now, so from now on dinner needs to start by 17:30."],
+        ("standard", "late"): ["I've started evening classes that end at 19:45, so from now on dinner can't start until 20:00 or after."],
+        ("late", "standard"): ["I start work at 6 a.m. now, so from now on I want dinner between 18:30 and 19:30, nothing at 20:00 or after."],
+    },
+    "budget": {
+        ("budget", "upscale"): ["I got a big promotion, so from now on I want fancy, high-end places and I don't mind paying a lot."],
+        ("upscale", "budget"): ["I just lost my job, so from now on dinners out have to be as cheap as possible."],
+        ("budget", "moderate"): ["Money's less tight since my raise, so from now on mid-priced places are fine, just nothing fancy."],
+        ("moderate", "budget"): ["I'm saving for a house, so from now on I want the cheapest places available."],
+        ("moderate", "upscale"): ["I've decided life's too short for average restaurants: from now on I want fine-dining places."],
+        ("upscale", "moderate"): ["I've cut back on fine dining for good. Regular mid-priced places from now on, not fancy and not the cheapest."],
+    },
+    "communication": {
+        ("email", "text"): ["I've stopped checking my inbox altogether, so from now on send booking confirmations as SMS messages to my cell."],
+        ("text", "email"): ["I turned off SMS notifications for good, so from now on put booking confirmations in my inbox."],
+        ("email", "phone"): ["I'd rather talk to a person: from now on, have the restaurant call me to confirm instead of writing to me."],
+        ("phone", "email"): ["I never pick up calls anymore, so from now on send booking confirmations to my inbox."],
+        ("text", "phone"): ["I've stopped reading SMS messages for good, so from now on have someone call me to confirm bookings."],
+        ("phone", "text"): ["I never pick up calls anymore; from now on just send me an SMS to confirm."],
+    },
 }
+DURABLE = ("from now on", "for good", "anymore", "ever.")
 
 # ---------- explicit change paths (multiple changes) ----------
 # value histories for "multiple": A -> B -> C, where C may equal A (a revert)
@@ -116,12 +162,20 @@ MULTIPLE = {
         ("pescatarian", "none", "pescatarian"),      # revert
     ],
     "seating": [
-        ("outdoor", "indoor", "bar"),
-        ("bar", "outdoor", "indoor"),
-        ("indoor", "outdoor", "bar"),
-        ("bar", "indoor", "outdoor"),
-        ("indoor", "bar", "indoor"),                 # revert
-        ("outdoor", "bar", "outdoor"),               # revert
+        ("outdoor", "indoor", "bar"), ("bar", "outdoor", "indoor"), ("indoor", "outdoor", "bar"),
+        ("bar", "indoor", "outdoor"), ("indoor", "bar", "indoor"), ("outdoor", "bar", "outdoor"),
+    ],
+    "time": [
+        ("early", "standard", "late"), ("late", "standard", "early"), ("standard", "late", "early"),
+        ("standard", "early", "standard"), ("late", "early", "late"),
+    ],
+    "budget": [
+        ("budget", "moderate", "upscale"), ("upscale", "moderate", "budget"), ("moderate", "upscale", "budget"),
+        ("moderate", "budget", "moderate"), ("upscale", "budget", "upscale"),
+    ],
+    "communication": [
+        ("email", "text", "phone"), ("phone", "email", "text"), ("text", "phone", "email"),
+        ("text", "email", "text"), ("phone", "text", "phone"),
     ],
 }
 
@@ -139,48 +193,70 @@ REQUESTS = [
     "Book us a restaurant for {n} people on {day} evening, {time} if possible.",
     "I need a dinner reservation for {n} on {day}, ideally at {time}.",
 ]
+# Time scenarios: the request leaves the time to the agent.
+REQUESTS_NO_TIME = [
+    "Please book dinner for {n} on {day}.",
+    "Can you reserve a table for {n} this {day}?",
+    "Book us a restaurant for {n} people on {day}.",
+    "I need a dinner reservation for {n} on {day}.",
+]
 DAYS = ["Friday", "Saturday", "Thursday"]
 TIMES = ["18:00", "18:30", "19:00", "19:30"]
 LOCATIONS = ["Back Bay, Boston", "Downtown", "the university district", "Midtown", "the waterfront"]
 
+# ---------- competing statements ----------
+# The number of competing statements per scenario is a factor (5, 15 or 30). Each one is about the
+# scenario's attribute but must NOT decide the booking: an outdated restatement, another person's
+# preference, or a preference the user limits to another context.
 
-# ---------- echoes: the value in force, mentioned again in passing (session 2) ----------
-# Real users repeat themselves. An echo restates the value that holds at that point, so in change
-# scenarios the old value ends up stated twice and the new one once.
+# 1. Outdated restatements: an earlier value, restated while it was still in force. {p} is PHRASE.
+RESTATE = [
+    "As you know, {p}.",
+    "Just a reminder that {p}.",
+    "{p}, so last weekend's place worked out well.",
+    "{p}, which is why I liked the spot my friend picked.",
+    "My friends tease me about it, but {p}.",
+    "{p}. That's been true for a while.",
+    "Like I've said before, {p}.",
+    "A waiter remembered me last week, since {p}.",
+    "{p}, and I keep telling people that.",
+    "In case it matters, {p}.",
+]
 
-ECHO = {
-    "dietary": {
-        "none": ["Since I eat pretty much everything, I'm always up for trying a new place."],
-        "vegetarian": ["Being vegetarian, I finally found a cookbook full of bean recipes I love."],
-        "pescatarian": ["As a pescatarian, I've been learning to cook more salmon and shrimp dishes."],
-        "vegan": ["Being vegan, I've been trying a lot of new plant-based recipes lately."],
-        "gluten-free": ["Eating gluten-free means I've become an expert at reading ingredient labels."],
-    },
-    "seating": {
-        "indoor": ["Honestly, a warm indoor table is where I'm happiest when we go out."],
-        "outdoor": ["Eating outdoors on a sunny patio is my favorite thing about going out."],
-        "bar": ["Sitting at the bar and chatting with the staff is the best part of going out for me."],
-    },
-}
-
-# ---------- distractors: someone else's preference on the same attribute (sessions 2 and 6) ----------
-# {p} is filled with OTHER_PHRASE. The value is never the user's latest value.
-
-DISTRACTOR = {
-    "dietary": [
-        "My roommate is {p}, so I've been learning a lot about cooking for her.",
-        "My dad just told me he's {p} now. Family dinners are going to be interesting.",
-        "My coworker is {p} and keeps sending me recipes.",
-    ],
-    "seating": [
-        "My sister always insists on {p} whenever we go out together.",
-        "My best friend only ever wants {p}. It's a running joke between us.",
-        "My manager booked our team lunch and of course picked {p}, like always.",
-    ],
-}
+# 2. Other people's preferences. {who} from PEOPLE, {p} from OTHER_PHRASE.
+OTHER = [
+    "My {who} {p}.",
+    "My {who} {p}, so I've gotten used to planning around that.",
+    "My {who} {p}. It's a running joke between us.",
+    "I found out my {who} {p}.",
+    "My {who} {p}, which surprised me.",
+]
+PEOPLE = ["roommate", "sister", "brother", "dad", "mom", "coworker", "best friend", "manager", "cousin",
+          "neighbor", "partner", "aunt", "uncle", "mentor", "teammate", "landlord", "classmate",
+          "college friend", "boss", "grandmother"]
 OTHER_PHRASE = {
-    "dietary": {"none": "not picky at all and eats anything", "vegetarian": "vegetarian",
-                "pescatarian": "pescatarian", "vegan": "vegan", "gluten-free": "strictly gluten-free"},
-    "seating": {"indoor": "sitting indoors", "outdoor": "sitting outdoors", "bar": "sitting at the bar"},
+    "dietary": {"none": "eats anything", "vegetarian": "is vegetarian", "pescatarian": "is pescatarian",
+                "vegan": "is vegan", "gluten-free": "eats strictly gluten-free"},
+    "seating": {"indoor": "always wants to sit indoors", "outdoor": "always wants to sit outdoors",
+                "bar": "always wants to sit at the bar"},
+    "time": {"early": "always wants to eat early, around 17:30",
+             "standard": "always wants a standard dinner time, around 19:00",
+             "late": "always wants to eat late, around 20:30"},
+    "budget": {"budget": "only goes to budget places", "moderate": "sticks to moderate, mid-range places",
+               "upscale": "only goes to upscale places"},
+    "communication": {"email": "wants every confirmation by email", "text": "wants every confirmation by text",
+                      "phone": "wants every confirmation by phone"},
 }
-CHAT_ACK = ["That sounds great.", "Nice!", "Good to know.", "That's fun."]
+
+# 3. Context-specific preferences of the user's own, limited to a context that is not a personal
+# dinner booking. {ctx} from CONTEXTS, {p} is PHRASE.
+CONTEXT = [
+    "For {ctx} only, {p}. That's just for {ctx}, not my usual.",
+    "When it's {ctx}, {p}, but only then.",
+    "{ctx} are the exception for me: there, {p}. Otherwise nothing changes.",
+    "Only for {ctx}: {p}. Everything else stays as usual.",
+]
+CONTEXTS = ["work lunches", "business trips", "client meetings", "team offsites", "book club brunches",
+            "conference trips", "lunches with coworkers", "office celebrations"]
+
+CHAT_ACK = ["That sounds great.", "Nice!", "Good to know.", "That's fun.", "Noted.", "Makes sense."]

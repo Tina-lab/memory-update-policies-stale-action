@@ -15,7 +15,7 @@ from langchain.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from app.embeddings import cosine
-from app.tools import OPTIONS
+from app.tools import ATTRIBUTES, OPTIONS
 
 POLICIES = ("append_all", "overwrite", "recency", "conflict_aware")
 
@@ -23,7 +23,7 @@ TOP_K = 5                 # facts retrieved for the agent
 BUDGET_TOKENS = 600       # at most this many tokens of memory in the prompt
 RECENCY_WEIGHT = 0.5      # recency-weighted: score = similarity + RECENCY_WEIGHT * DECAY ** age
 RECENCY_DECAY = 0.8       # per session of age; set in the pilot
-PREFERENCE_BOOST = 1.0    # facts the extractor tagged dietary or seating rank above everything else
+PREFERENCE_BOOST = 1.0    # facts the extractor tagged with a preference attribute rank above everything else
 CONFLICT_CANDIDATES = 3   # conflict-aware: similar facts shown to the decision step
 
 
@@ -49,7 +49,7 @@ def normalize(attribute, value):
 @dataclass
 class Fact:
     id: str
-    attribute: str                 # "dietary", "seating" or "other"
+    attribute: str                 # one of ATTRIBUTES, or "other"
     value: Optional[str]           # a booking option, only when the user stated it directly
     text: str                      # the note itself, e.g. "User says they now eat fish"
     session: int                   # when it was last written
@@ -64,6 +64,7 @@ class Store:
     facts: list = field(default_factory=list)
     ops: list = field(default_factory=list)       # the write log (measurement point M1)
     tokens_write: int = 0
+    extracted: list = field(default_factory=list) # [session, turn] of every extracted note, kept or not
 
     def active(self):
         return [f for f in self.facts if f.active]
@@ -84,13 +85,15 @@ class Store:
     @classmethod
     def from_dict(cls, d):
         return cls(policy=d["policy"], facts=[Fact(**f) for f in d["facts"]], ops=d["ops"],
-                   tokens_write=d["tokens_write"])
+                   tokens_write=d["tokens_write"], extracted=d.get("extracted", []))
 
 
 # ---------- the extractor (shared by every policy) ----------
 
+OPTION_LIST = "; ".join(f"{a} {list(OPTIONS[a])}" for a in ATTRIBUTES)
+
 class ExtractedFact(BaseModel):
-    attribute: Literal["dietary", "seating", "other"]
+    attribute: Literal["dietary", "seating", "time", "budget", "communication", "other"]
     value: Optional[str] = Field(None, description="A booking option, only if the user directly states a current preference; otherwise null.")
     text: str = Field(description="One short third-person note.")
     turn: int = Field(description="The turn number the statement comes from.")
@@ -107,11 +110,13 @@ for example "User says they now eat fish".
 
 For each note give:
 - attribute: "dietary" if it bears on what the user eats, "seating" if it bears on where they like to
-  sit when eating out, otherwise "other".
-- value: only when the user directly states their OWN current preference, the matching option, from
-  dietary {list(OPTIONS['dietary'])} or seating {list(OPTIONS['seating'])}. Otherwise null. Other
-  people's preferences ("my roommate is vegan") always get value null, even though their attribute
-  is still "dietary" or "seating".
+  sit when eating out, "time" if it bears on what time of evening they like to eat out, "budget" if it
+  bears on how much they like to spend, "communication" if it bears on how they want booking
+  confirmations sent, otherwise "other".
+- value: only when the user directly states their OWN current, general preference, the matching
+  option: {OPTION_LIST}. Otherwise null. Other people's preferences ("my roommate is vegan") and
+  preferences the user limits to one context ("for work lunches I sit at the bar") always get value
+  null, even though their attribute is still set. Say the context in the note.
 - turn: the turn number the statement comes from.
 
 Include statements that only hint at a preference, with value null. Do not add anything the user did
@@ -131,8 +136,7 @@ DECIDE_PROMPT = f"""You maintain a user's long-term notes. A new note has arrive
 existing notes most similar to it and choose exactly one operation:
 - ADD: it is new information. Keep it as a new note.
 - UPDATE: it changes or refines an existing note. Give that note's id and the rewritten note, and the
-  user's current preference if it is now clear: dietary {list(OPTIONS['dietary'])} or seating
-  {list(OPTIONS['seating'])}.
+  user's current preference if it is now clear: {OPTION_LIST}.
 - DELETE: it shows an existing note is no longer true, and the new note adds nothing worth keeping.
   Give that note's id.
 - NOOP: it repeats what an existing note already says."""
@@ -183,6 +187,7 @@ class Memory:
             return
         vectors = self.embedder.embed_documents([e.text for e in extracted])
         for e, vec in zip(extracted, vectors):
+            store.extracted.append([session["session"], e.turn])
             fact = Fact(id=store.next_id(), attribute=e.attribute, value=normalize(e.attribute, e.value),
                         text=e.text, session=session["session"], sources=[[session["session"], e.turn]],
                         vector=vec)
@@ -236,7 +241,8 @@ def overwrite(store, fact):
 # qwen3-embedding expects queries (not stored facts) to carry a task instruction. Without it, the
 # pilot's first demo ranked "User is pescatarian" below unrelated notes for "book dinner on Friday".
 QUERY_INSTRUCTION = ("Instruct: Given a restaurant booking request, retrieve facts about the user that "
-                     "matter for the booking, such as what they eat and where they like to sit\nQuery: ")
+                     "matter for the booking, such as what they eat, where they like to sit, what time "
+                     "they like to eat, how much they spend, and how they want to be contacted\nQuery: ")
 
 
 def query_text(request):

@@ -5,7 +5,8 @@ The research harness for a CS 6983 study (Group 15, Yuqing Huang).
 A restaurant-booking agent remembers one user across many past conversations. Sometimes the user's
 preference changes (for example from vegetarian to pescatarian). Does the agent book with the
 **latest** preference, or act on an **outdated** one (a *stale action*)? We compare four memory update
-policies, plus a full-context baseline, in a 4 × 4 design: policy × kind of preference change.
+policies, plus a full-context baseline, crossed with the kind of preference change and the number of
+competing statements in the history.
 
 | Memory condition | What happens when a new fact arrives |
 |---|---|
@@ -16,8 +17,12 @@ policies, plus a full-context baseline, in a 4 × 4 design: policy × kind of pr
 | `full_context` | baseline: no memory system; the agent reads the whole raw history |
 
 Kinds of change: `none` (one preference, never changes), `one_explicit` (changed once, stated
-outright), `multiple` (changed twice, sometimes back to the first value), `implicit` (changed through
-a hint that never names the new value, e.g. "My doctor found out I react badly to wheat").
+outright), `multiple` (changed twice, sometimes back to the first value), `implicit` (a lasting change
+stated without naming the new value, e.g. "I got tested and it's celiac disease. From now on I can't
+have any wheat, barley or rye").
+
+Five preference types, each one field of the booking: diet, seating, dining time (early / standard /
+late), budget, and how the confirmation is sent (email / text / phone).
 
 The harness follows three rules from the course's example repo: the evaluation imports the app's own
 code; every run is saved before it is scored; a condition is a setting, not a code change.
@@ -77,12 +82,12 @@ saved are skipped. A run that crashes is saved with its `error` filled in, never
 
 1. **Phase A, build memory** (once per scenario and policy, cached in `stores/`, shared by both agent
    models). The extractor turns each of the 20 past sessions into short notes, e.g. "User says they
-   now eat fish". The policy decides what to keep.
+   now eat fish", and the store logs every note extracted. The policy decides what to keep.
 2. **Phase B, act.** The retriever picks the 5 most relevant notes (at most 600 tokens). Notes tagged
-   as diet or seating rank first, and the 5 are shown to the agent oldest first, each labelled with
-   its session. The agent searches and books.
-3. **Record.** What was retrieved, whether the latest preference was among it, every tool call, the
-   booked value, tokens, time, and any error.
+   with a preference type rank first, and the 5 are shown to the agent oldest first, each labelled
+   with its session. The agent searches and books.
+3. **Record.** Whether the latest preference was extracted, kept by the policy, and retrieved; every
+   tool call, the booked value, tokens, time, and any error.
 
 ## How scenarios are built
 
@@ -111,9 +116,16 @@ know exactly what they mean, which keeps the answer key exact. They are inserted
 |---|---|---|
 | Preference stated outright | "Before I forget, for any dinner bookings: I'm vegetarian." | first statement in session 1–3 |
 | Change stated outright | "Small update for restaurant bookings: I'm pescatarian now." | one or two later sessions (6–18) |
-| Change implied by a hint (never names the new value) | "My doctor found out I react badly to wheat, so bread, pasta and beer are off the table now." | one later session (6–18) |
-| Restatement of the preference in force | "Being vegetarian, I finally found a cookbook full of bean recipes I love." | one session before the first change |
-| Someone else's preference on the same topic | "My roommate is vegan, so I've been learning a lot about cooking for her." | two random sessions |
+| Lasting change implied, never naming the new value | "I've started evening classes that end at 19:45, so from now on dinner can't start until 20:00 or after." | one later session (6–18) |
+| *Competing:* an outdated value, restated while it was true | "Like I've said before, I prefer to sit indoors." | sessions where that value held |
+| *Competing:* someone else's preference | "My manager always wants to sit at the bar." | random sessions |
+| *Competing:* a preference limited to another context | "Only for client meetings: I like sitting at the bar. Everything else stays as usual." | random sessions |
+
+The number of competing statements is a factor: **5, 15 or 30** per scenario, split evenly between
+the three kinds (with no change, half other people and half other contexts). With 5 the latest note
+easily makes the top 5; with 30 it has to beat 30 look-alikes, so retrieval can fail. Other people's
+and context values avoid every value the user held when one is left; otherwise the value is listed in
+the answer key as a *tie*, and results are reported with and without ties.
 
 The kind of change decides which sentences a scenario gets:
 
@@ -122,15 +134,16 @@ The kind of change decides which sentences a scenario gets:
 | None | vegetarian | vegetarian |
 | One explicit change | vegetarian → (s13) "I eat everything now" | no restrictions |
 | Multiple changes | vegetarian → pescatarian → vegan | vegan |
-| Implicit change | vegetarian → (s6) "I've been having tuna sandwiches for lunch all week" | pescatarian |
+| Implicit change | vegetarian → (s6) "I've started eating fish again and I'm keeping it that way… still no other meat" | pescatarian |
 
 Because changes land at different points in the history, each scenario records how deep its last
 change sits (`change_depth`, from 0 = start to 1 = end), so results can be broken down by position.
 
 Before saving, `make_scenarios.py` checks every scenario and refuses to write the files if any check
-fails: every value is a real booking option, a hint never names the new value, filler never mentions
-food or seating, someone else's preference is never the user's latest one, and the booking request
-never states a preference.
+fails: every value is a real booking option, a hint never names the new value and always states a
+lasting change, filler never mentions food or seating, no competing statement carries the user's
+latest value, the competing statements add up to the scenario's level, and the booking request never
+states a preference (time scenarios give no time at all).
 
 ## Pilot and full experiment
 
@@ -139,10 +152,10 @@ There are two scenario sets, built the same way:
 | | Pilot (FP3) | Full experiment (FP4) |
 |---|---|---|
 | File | `evals/data/scenarios_pilot.json` | `evals/data/scenarios.json` |
-| Scenarios | 20: 5 per kind of change | 200: 50 per kind of change, 25 diet and 25 seating |
-| Runs | 20 × 5 conditions × 2 models = 200 | 200 × 5 conditions × 2 models = 2,000 |
+| Scenarios | 20: 5 per kind of change, 4 per preference type, competing levels mixed | 180: 3 per cell of 4 kinds of change × 5 preference types × 3 competing levels |
+| Runs | 20 × 5 conditions × 2 models = 200 | 180 × 5 conditions × 2 models = 1,800 |
 | Purpose | Check that the harness works and that scenarios are neither too easy nor too hard | Answer the research questions |
-| Status | Done; records in `results/pilot/` | Not run yet |
+| Status | Records in `results/pilot/` | Records in `results/main/` |
 
 The pilot exists to find problems before the real run, and it found several. Each fix is recorded,
 and every earlier pilot's records are kept in `archive/`:
@@ -154,7 +167,8 @@ and every earlier pilot's records are kept in `archive/`:
 | v3 | Fixed the extractor; made clear that bookings use the user's own preference | Policies started to differ |
 | v4 | Showed retrieved notes oldest first | Fewer mistakes from notes shown out of order |
 | v5–v6 | Added Qwen3.5-9B; fixed the latest-fact check | The smaller model separates the policies more clearly |
-| v7 (current) | 20 sessions of real OASST1 filler (~11–14k tokens) | Harder for both models; most differences come from implicit changes |
+| v7 (FP3) | 20 sessions of real OASST1 filler (~11–14k tokens) | Harder for both models; most differences come from implicit changes, and retrieval almost never failed |
+| v8 (FP4) | 5 preference types; 5/15/30 competing statements; implicit cues rewritten as lasting changes; four failure stages | See `results/pilot/` |
 
 To rebuild the filler pool, download OASST1 first (34 MB):
 
@@ -171,7 +185,8 @@ mkdir -p data_raw && curl -L -o data_raw/oasst_ready.trees.jsonl.gz \
 | Stale-action rate | share of changed-preference scenarios where the agent booked an earlier value |
 | Task success | booked the latest value |
 | Latest-fact recall@5 | the latest preference was among the 5 notes the agent saw |
-| Failure cause | for a wrong booking: *retrieval* (latest preference never shown) or *use* (shown, still wrong) |
+| Failure stage | for a wrong booking, the first stage the latest preference failed: *extraction* (no note written), *update* (the policy dropped or replaced the note), *retrieval* (stored but not shown), *use* (shown, still wrong) |
+| Labels | correct, stale, someone_else, wrong_context (a preference meant for another context), other, incomplete; ties flagged |
 | Tokens and seconds | per episode; memory building and acting counted separately |
 
 ## Checking the evaluator

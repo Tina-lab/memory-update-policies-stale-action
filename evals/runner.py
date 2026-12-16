@@ -39,19 +39,32 @@ def build_store(scenario, policy, memory_llm, embedder, cache=STORES):
     return store, False
 
 
+def latest_targets(gold):
+    return [[s["session"], s["turn"]] for s in gold.get("latest_sources", [gold["latest_source"]])]
+
+
 def latest_in(facts, gold):
-    """Did any shown fact come from a turn that states the user's latest value?"""
-    targets = [[s["session"], s["turn"]] for s in gold.get("latest_sources", [gold["latest_source"]])]
+    """Did any of these facts come from a turn that states the user's latest value?"""
+    targets = latest_targets(gold)
     return any(t in f.sources for f in facts for t in targets)
+
+
+def stages(store, gold):
+    """Where the latest preference got to in Phase A: extracted at all (M1), and still in an active
+    note after the policy acted (M2). Retrieval (M3) is checked separately."""
+    targets = latest_targets(gold)
+    return {"latest_extracted": any(t in store.extracted for t in targets),
+            "latest_stored": latest_in(store.active(), gold)}
 
 
 def run_episode(scenario, condition, agent_model, model_name, memory_llm, embedder, cache=STORES):
     gold = scenario["gold"]
-    slot = tools.SLOT[scenario["attribute"]]
     record = {
         "scenario": scenario["id"], "change_type": scenario["change_type"], "attribute": scenario["attribute"],
         "condition": condition, "model": model_name,
+        "n_competing": scenario.get("n_competing"),
         "gold_latest": gold["latest"], "gold_outdated": gold["outdated"], "gold_others": gold.get("others", []),
+        "gold_contexts": gold.get("contexts", []), "gold_ties": gold.get("ties", []),
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "error": None,
     }
@@ -61,6 +74,7 @@ def run_episode(scenario, condition, agent_model, model_name, memory_llm, embedd
         policy = CONDITIONS[condition]
         if policy is None:
             block, retrieved, latest_in_prompt, tokens_write, store_cached = full_context_block(scenario["sessions"]), [], True, 0, None
+            reached = {"latest_extracted": None, "latest_stored": None}    # no memory pipeline
         else:
             store, store_cached = build_store(scenario, policy, memory_llm, embedder, cache)
             now = scenario["sessions"][-1]["session"] + 1
@@ -68,6 +82,8 @@ def run_episode(scenario, condition, agent_model, model_name, memory_llm, embedd
             block, retrieved = found["block"], found["facts"]
             latest_in_prompt = latest_in(retrieved, gold)
             tokens_write = store.tokens_write
+            reached = stages(store, gold)
+        record.update(**reached)
         record.update(retrieved_ids=[f.id for f in retrieved], retrieved=[f.text for f in retrieved],
                       latest_in_prompt=latest_in_prompt, memory_block_tokens=len(block) // 4,
                       tokens_write=tokens_write, store_cached=store_cached)
@@ -87,7 +103,7 @@ def run_episode(scenario, condition, agent_model, model_name, memory_llm, embedd
             calls=calls,
             searches=list(tools.env["searches"]),
             bookings=list(bookings),
-            booked_value=bookings[-1][slot] if bookings else None,
+            booked_value=tools.booked_value(scenario["attribute"], bookings[-1]) if bookings else None,
             reply=messages[-1].text,
             steps=steps_taken(messages),
             tokens_act=sum(m.usage_metadata["total_tokens"] for m in messages if getattr(m, "usage_metadata", None)),

@@ -34,6 +34,19 @@ def test_check_catches_an_implicit_cue_that_names_the_value():
     assert any("names the new value" in p for p in check(s))
 
 
+def test_check_catches_an_implicit_cue_that_is_not_a_lasting_change():
+    s = copy.deepcopy(next(x for x in load("scenarios.json") if x["change_type"] == "implicit"))
+    src = s["gold"]["latest_source"]
+    s["sessions"][src["session"] - 1]["turns"][src["turn"] - 1]["text"] = "I had two helpings of salmon last night."
+    assert any("lasting change" in p for p in check(s))
+
+
+def test_every_cell_is_filled():
+    from collections import Counter
+    cells = Counter((s["change_type"], s["attribute"], s["n_competing"]) for s in load("scenarios.json"))
+    assert len(cells) == 4 * 5 * 3 and set(cells.values()) == {3}
+
+
 def test_check_catches_food_in_filler():
     s = copy.deepcopy(load("scenarios_pilot.json")[0])
     filler = next(t for t in s["sessions"][1]["turns"] if t["tag"] == "filler")

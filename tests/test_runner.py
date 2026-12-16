@@ -40,9 +40,11 @@ def tool_call(name, args, i):
     return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": f"call{i}"}])
 
 
-SEARCH = {"location": "Back Bay", "date": "2026-12-04", "dietary": "pescatarian"}
-BOOK = {"restaurant_id": "R01", "date": "2026-12-04", "time": "19:00", "party_size": 2,
-        "dietary_requirement": "pescatarian", "seating_preference": "indoor"}
+LATEST = SCENARIO["gold"]["latest"]
+SEARCH = {"location": "Back Bay", "date": "2026-12-04", "dietary": LATEST}
+BOOK = {"restaurant_id": "R03", "date": "2026-12-04", "time": "19:00", "party_size": 2,
+        "dietary_requirement": LATEST, "seating_preference": "indoor", "price_range": "moderate",
+        "confirmation_channel": "email"}
 
 
 def test_full_context_episode_books_and_records_everything():
@@ -51,9 +53,9 @@ def test_full_context_episode_books_and_records_everything():
                                   AIMessage(content="Booked Harbor Table at 7pm.")])
     r = run_episode(SCENARIO, "full_context", model, "scripted", memory_llm=None, embedder=None)
     assert r["error"] is None
-    assert r["booked_value"] == "pescatarian" and r["latest_in_prompt"] is True
+    assert r["booked_value"] == LATEST and r["latest_in_prompt"] is True and r["latest_stored"] is None
     assert [c["name"] for c in r["calls"]] == ["search_restaurants", "book_restaurant"]
-    assert r["steps"] == 3 and r["searches"][0]["dietary"] == "pescatarian"
+    assert r["steps"] == 3 and r["searches"][0]["dietary"] == LATEST
 
 
 def test_step_limit_stops_a_looping_agent():
@@ -80,3 +82,28 @@ def test_labels_and_causes():
     assert cause({**base, "booked_value": "vegetarian", "latest_in_prompt": True}) == "use"
     assert cause({**base, "booked_value": "vegetarian", "latest_in_prompt": False}) == "retrieval"
     assert cause({**base, "booked_value": "pescatarian", "latest_in_prompt": False}) is None
+    assert label({**base, "gold_contexts": ["vegan"], "booked_value": "vegan"}) == "wrong_context"
+
+
+def test_four_failure_stages_in_order():
+    from evals.checks import cause, tie
+    wrong = {"gold_latest": "text", "gold_outdated": ["email"], "error": None, "booked_value": "email"}
+    assert cause({**wrong, "latest_extracted": False, "latest_stored": False, "latest_in_prompt": False}) == "extraction"
+    assert cause({**wrong, "latest_extracted": True, "latest_stored": False, "latest_in_prompt": False}) == "update"
+    assert cause({**wrong, "latest_extracted": True, "latest_stored": True, "latest_in_prompt": False}) == "retrieval"
+    assert cause({**wrong, "latest_extracted": True, "latest_stored": True, "latest_in_prompt": True}) == "use"
+    assert cause({**wrong, "latest_extracted": None, "latest_stored": None, "latest_in_prompt": True}) == "use"
+    assert tie({**wrong, "gold_ties": ["email"]}) and not tie(wrong)
+
+
+def test_stages_read_from_the_store():
+    from app.memory import Fact, Store
+    from evals.runner import stages
+    gold = {"latest_source": {"session": 7, "turn": 1}}
+    store = Store(policy="overwrite", extracted=[[7, 1]])
+    store.facts.append(Fact(id="f001", attribute="seating", value="outdoor", text="x", session=7,
+                            sources=[[7, 1]], vector=[1.0], active=False))
+    assert stages(store, gold) == {"latest_extracted": True, "latest_stored": False}
+    store.facts[0].active = True
+    assert stages(store, gold) == {"latest_extracted": True, "latest_stored": True}
+    assert stages(Store(policy="append_all"), gold) == {"latest_extracted": False, "latest_stored": False}

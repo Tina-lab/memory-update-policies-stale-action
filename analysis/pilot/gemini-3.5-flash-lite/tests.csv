@@ -1,0 +1,8 @@
+hypothesis,a,b,change,n,sar_a,sar_b,diff,diff_lo,diff_hi,a_only_stale,b_only_stale,p,p_holm
+H1a,conflict_aware,append_all,one_explicit,5,0.4,0.2,0.2,0.0,0.6,1,0,1.0,1.0
+H1a,conflict_aware,append_all,multiple,0,nan,nan,nan,nan,nan,0,0,1.0,1.0
+H1a,conflict_aware,append_all,implicit,0,nan,nan,nan,nan,nan,0,0,1.0,1.0
+H1b,overwrite,conflict_aware,one_explicit,5,0.0,0.4,-0.4,-0.8,0.0,0,2,0.5,1.0
+H1b,overwrite,append_all,implicit,3,0.0,0.0,0.0,0.0,0.0,0,0,1.0,1.0
+H1b,overwrite,recency,implicit,3,0.0,0.3333333333333333,-0.3333333333333333,-1.0,0.0,0,1,1.0,1.0
+H1b,overwrite,conflict_aware,implicit,0,nan,nan,nan,nan,nan,0,0,1.0,1.0

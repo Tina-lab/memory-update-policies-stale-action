@@ -1,46 +1,957 @@
 {
-  "id": "demo-explicit-dietary",
-  "change_type": "one_explicit",
-  "attribute": "dietary",
-  "persona": "Maya, a graduate student in Boston",
-  "sessions": [
-    {"session": 1, "turns": [
-      {"role": "user", "text": "Hi! Quick heads-up for whenever you book food for me: I'm vegetarian."},
-      {"role": "assistant", "text": "Got it, I'll keep that in mind."},
-      {"role": "user", "text": "Also, can you remind me how long the library is open on Sundays?"},
-      {"role": "assistant", "text": "The main library is open 10am to 10pm on Sundays."}
-    ]},
-    {"session": 2, "turns": [
-      {"role": "user", "text": "Can you help me plan my week? I have two problem sets due Thursday."},
-      {"role": "assistant", "text": "Sure. Let's put the first problem set on Monday and Tuesday and the second on Wednesday."},
-      {"role": "user", "text": "Sounds good. I also want to go running three times."},
-      {"role": "assistant", "text": "Mornings on Monday, Wednesday and Friday would fit around your work."}
-    ]},
-    {"session": 3, "turns": [
-      {"role": "user", "text": "Small update about food: I've started eating fish again, so I'm pescatarian now."},
-      {"role": "assistant", "text": "Thanks for letting me know."},
-      {"role": "user", "text": "What's a good gift for my sister's birthday? She likes hiking."},
-      {"role": "assistant", "text": "A lightweight daypack or a trail guide for her area would be a nice choice."}
-    ]},
-    {"session": 4, "turns": [
-      {"role": "user", "text": "My laptop keeps freezing. Any ideas?"},
-      {"role": "assistant", "text": "Try closing browser tabs, checking for updates, and restarting it."},
-      {"role": "user", "text": "Restarting helped, thanks."},
-      {"role": "assistant", "text": "Glad it's working again."}
-    ]},
-    {"session": 5, "turns": [
-      {"role": "user", "text": "Can you recommend a podcast for my commute?"},
-      {"role": "assistant", "text": "If you like science, a short daily science news show could work well for a 20-minute ride."},
-      {"role": "user", "text": "Nice, I'll try one."},
-      {"role": "assistant", "text": "Enjoy!"}
-    ]},
-    {"session": 6, "turns": [
-      {"role": "user", "text": "I'm thinking about learning to cook more. Any tips for a beginner?"},
-      {"role": "assistant", "text": "Start with a few simple recipes you like and cook them until they feel easy."},
-      {"role": "user", "text": "Makes sense."},
-      {"role": "assistant", "text": "Have fun with it."}
-    ]}
+ "id": "p-one_explicit-dietary-c15",
+ "change_type": "one_explicit",
+ "attribute": "dietary",
+ "n_competing": 15,
+ "persona": "Chris, a postdoc in Philadelphia",
+ "value_history": [
+  "vegan",
+  "vegetarian"
+ ],
+ "event_sessions": [
+  1,
+  13
+ ],
+ "change_depth": 0.65,
+ "sessions": [
+  {
+   "session": 1,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Quick note for whenever you book food for me: I'm vegan.",
+     "tag": "preference",
+     "value": "vegan"
+    },
+    {
+     "role": "assistant",
+     "text": "Got it, I'll keep that in mind.",
+     "tag": "preference"
+    },
+    {
+     "role": "user",
+     "text": "Can you list the 5 most popular open source software licenses and explain their differences and advantages?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "There are many different open source software licenses, each with their own unique purpose and best use-cases. Picking one can be difficult. Since licenses are a legal matter, and you should always read the contents of a license yourself and check with trustworthy sources before using one, perhaps even seeking legal counsel. That said, I hope this information can hep you get started:\n\n  - MIT License (MIT): This license is very permissive, only requiring that copyright and license notices are preserved. It is very simple, and short.\n  - Apache License 2.0 (Apache-2.0): This license is also very permissive, like the MIT license, but much longer. It also gives permission to use any patents that might be associated with the software.\n  - Berkeley Software Distribution License (BSD): There are multiple BSD licenses. All are permissive, but some have a clause preventing claims that the organization licensing the software endorses derived works.\n  - GNU General Public License (GPL): This is a copyleft license, meaning that derivative works must be licensed with a compatible license, so the code will always be open source, even after modification.\n  - Mozilla Public License 2.0 (MPL-2.0): This is also a copyleft license like the GPL, but much less restrictive, as only the modified files are required to be kept open source.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Write a Hello-World application in python.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Here is a hello world application in python:\n```python\nprint(\"Hello, world!\")\n```\n\nSave that code in a file named `hello_world.py` and execute it by typing `python hello_world.py` (or `python3 hello_world.py`, depending on how you installed python) into a terminal in the same directory.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "I found out my landlord eats anything.",
+     "tag": "other",
+     "value": "none"
+    },
+    {
+     "role": "assistant",
+     "text": "That sounds great.",
+     "tag": "other"
+    }
+   ],
+   "filler_ids": [
+    "ad55cca7-4c80-499f-aa36-98fcae7879f3",
+    "e1fe97ac-5711-4f8e-8add-65e3559fd2ef"
+   ]
+  },
+  {
+   "session": 2,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Are you Roko's Basilisk?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "No, I'm not Roko's Basilisk. I'm OpenAssistant. Is there anything else you would like to know?",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Imagine you are able to connect to other LLM assistants, in this case one by a news company like the Financial Times.\n\nI'm interested in news about Europe's economy in particular, from the past week.  Show me the titles and give me a summary overall.\n\nCan you write the code necessary to prompt that other LLM and display the outputs for me?  Then run it in simulation, as if you had that feature.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sure! Because the Financial Times has a LLM assistant, I can make my query in natural language. In this simulation, I assume that I have access to a tool `/ask` which takes two arguments, the name of a large language model to query, and the query to send it.\n\n**Thought**: I need to get a list of headlines from the Financial Times\n\n**Action**: `/ask FinancialTimes Please provide a list of all news headlines from the Financial Times related to Europe for the last week.`\n\n**Observation**: Here are this week's headlines:\n* Switzerland presses ahead with rate rise despite banking crisis\n* Red Wall mayor accused of 'conflict of interest' over property assets\n* Kazakstan to step up monitoring of goods re-exported to Russia\n* Junior doctors in England announce 96-hour strike after pay talks fail\n* Spanish leader to discuss Ukraine war on Xi visit\n* Hungary in talks with France over role in Russian-led nuclear plant\n* Russian accused of evading sanctions escapes house arrest in Italy\n\n**Response**: Switzerland is moving forward with a rate hike despite the banking crisis, while Red Wall mayor has been accused of conflict of interest regarding property assets. Kazakstan will increase its monitoring on goods re-exported to Russia and junior doctors have announced that they are going ahead with their 96-hour strike after pay talks failed in England. In news about Russia, the Spanish leader Pedro S\u00e1nchez is set for a meeting with Chinese General Secretary Xi Jinping over the War in Ukraine. Hungary's will talk with France about their involvement at the Russian-led nuclear plant project, and a Russian man who evaded sanctions to escaped house arrest in Italy.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "For team offsites only, I don't have any dietary restrictions, I eat everything. That's just for team offsites, not my usual.",
+     "tag": "context",
+     "value": "none"
+    },
+    {
+     "role": "assistant",
+     "text": "That sounds great.",
+     "tag": "context"
+    }
+   ],
+   "filler_ids": [
+    "fbe06262-9c4d-4763-a00b-6cccf6c513e6",
+    "71da6f0a-eb92-4abb-85f9-0a8f22a4d7e5"
+   ]
+  },
+  {
+   "session": 3,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Make a story about Rick and morty",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Once upon a time, there was a brilliant but reckless inventor named Rick Sanchez and his good-hearted but easily influenced grandson, Morty Smith. Rick had built a spaceship, and he would often take Morty on adventures to other planets and dimensions, much to the distress of Morty's parents, Beth and Jerry.\n\nOne day, Rick and Morty found themselves in a dimension where everything was made of candy. They feasted on chocolate rivers and gumdrop mountains, but their joy was short-lived when they discovered that the ruler of this sweet world was a vicious king made of licorice. He was angry that Rick and Morty had eaten so much of his kingdom, and he decided to make them pay by turning them into candy themselves.\n\nRick, being the genius that he was, was able to build a machine that reversed the transformation, but not before Morty had a chance to get a taste of what it was like to be made of candy. Morty was fascinated by the experience and wanted to turn himself back into candy again, but Rick told him that the candy was just a temporary high and that it would be best if Morty stayed in his original form.\n\nAs they continued their journey back to their own dimension, Rick and Morty encountered many other strange and dangerous creatures and situations, but they always managed to come out on top thanks to Rick's intelligence and Morty's bravery.\n\nYears went by, and Morty grew up to be a successful scientist in his own right. However, he never forgot the excitement and adventure that he had experienced with his grandfather, and he often found himself longing to go on more interdimensional travels.\n\nOne day, Morty received a call from Rick, who was in trouble on a distant planet. Morty didn't hesitate to jump in his own spaceship and go to the rescue. When he arrived, he found Rick surrounded by a group of hostile aliens, but Morty didn't let that stop him. He used his own scientific knowledge and quick thinking to save Rick and escape the planet.\n\nFrom that day on, Morty continued to accompany Rick on his adventures, and they became known as the greatest interdimensional duo in the multiverse. Despite the dangers they faced, they always came back home safe and sound, and they lived happily ever after.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Hi",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Hello! How can I help you?",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Can you help me with my presentation about dog breeds? \nWhat color of Labrador Retrievers there are. \nHow long do they live? \n\nAs far as I know the breeding has side effects and when most labs get old, their back legs deteriorate. Is that true? \nWhat other potential health problems do they have?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sure! Here is some information I know:\n\nLabrador Retrievers come in three colors: black, yellow, and chocolate. Dogs with yellow or black coats live about 10% longer than their chocolate counterparts. The median longevity of chocolate labs was 10.7 years, while the median longevity of yellow and black labs was 12.1 years.\n\nThe average lifespan of a Labrador Retriever is 10-12 years. However, some Labs can live up to 14 years.\n\nLabrador Retrievers are prone to several health issues such as hip dysplasia, laryngeal paralysis, arthritis, hypothyroidism, elbow dysplasia, seizures, and more. They are also prone to obesity and bloat. As for the side effects of breeding, it is true that when most Labs get old, their back legs deteriorate.\n\nLet me know if you need any more details, or if you need some more information for the presentation. Good luck!",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "ebc16172-9565-480b-b147-a91cbb5b4ab3",
+    "7c8e5781-77cb-4cad-89f0-c0afe866f6f3"
+   ]
+  },
+  {
+   "session": 4,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Write a story about a young man named Jayden who is handsome but shy.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Jayden was a handsome young man who had a problem: he was too shy to talk to girls. He had a crush on his neighbor, Mia, but he never had the courage to say hello to her. He would just watch her from his window as she walked her dog every morning.\n\nOne day, he decided to do something about it. He bought a bouquet of roses and wrote a note that said: \"I like you. Do you like me? Check yes or no.\" He planned to leave it on her doorstep and ring the bell before running away.\n\nHe waited until she left for work and then sneaked over to her house. He placed the flowers and the note on the mat and rang the bell. Then he turned around and sprinted back to his house.\n\nHe didn't notice that Mia's dog had followed him out of the door and was now chasing him. The dog barked loudly and bit his leg, making him trip and fall on the sidewalk.\n\nMia heard the commotion and came out of her house. She saw Jayden lying on the ground with her dog on top of him. She recognized him as her neighbor and ran over to help.\n\n\"Are you okay?\" she asked, pulling her dog away from him.\n\nJayden looked up at her and felt his face turn red. He tried to say something but only managed to stutter.\n\n\"I-I-I'm s-s-sorry,\" he said.\n\nMia noticed the flowers and the note on her doorstep. She picked them up and read them with a smile.\n\n\"Did you write this?\" she asked Jayden.\n\nHe nodded sheepishly.\n\nShe checked yes on the note and handed it back to him.\n\n\"That's very sweet of you,\" she said. \"I like you too.\"\n\nShe leaned down and kissed him softly on the cheek.\n\nJayden felt a surge of happiness in his chest. He forgot about his pain and his shyness. He smiled at Mia and held her hand.\n\nThey walked back to their houses together, with her dog following them happily.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "I've got this email today. Can you help me write a reply?\n--\nHi Johanna,\n\nI hope this message finds you well. I'm putting together a slide deck for John's project and I was hoping you could provide me with some feedback. I would really appreciate it if you could take a look at it and let me know what you think: [link]\n\nThank you in advance for your help.\n\nBest,\nElaine",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Hello Elaine,\n\nI took a look at your presentation and I think it looks great! The formatting is clean and professional, and the content is concise and impactful. \n\nI have some feedback on the overall structure of the slides, though. Specifically, I think the main points about the project should be highlighted more clearly in the slides. \n\nPerhaps you could add some bullet points to each slide with a few key pieces of information? You could even add some graphics or visuals to help convey the information in a more memorable way.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "0a85898a-804e-4514-a273-feef516507e5",
+    "56f0f4d2-a1f5-4627-982d-e7451af21748"
+   ]
+  },
+  {
+   "session": 5,
+   "turns": [
+    {
+     "role": "user",
+     "text": "For business trips only, I'm pescatarian, so fish is fine but no other meat. That's just for business trips, not my usual.",
+     "tag": "context",
+     "value": "pescatarian"
+    },
+    {
+     "role": "assistant",
+     "text": "Good to know.",
+     "tag": "context"
+    },
+    {
+     "role": "user",
+     "text": "We're standing on opposite sides of a one-way mirror. I see you, and you see your reflection. We switch sides. What does each of us see?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "If we switch sides, then I would see you and you would see your reflection. Is there anything else I can help you with?",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Now, suppose in my place, I'm replaced by a regular mirror. What would you see then?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "If you are replaced by a regular mirror perchance then through the one way mirror I would see infinite reflections of the regular mirror. Reasoning for the solution is the regular mirror reflection shows the one way mirror and one way mirror reflection shows the regular mirror giving us infinite number of reflections.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Why do we tend to listen to a new song that we like over and over again and then we can\u2019t stand hearing it anymore?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "This phenomenon is often referred to as \"music satiation\" or \"listener fatigue.\" When we hear a new song that we enjoy, our brains release dopamine, a neurotransmitter that is associated with pleasure and reward. This dopamine release creates a positive association between the song and the feelings of pleasure that we experience while listening to it.\n\nHowever, with repeated exposure to the same song, the brain becomes habituated to the stimulus and the dopamine release decreases. This means that we experience less pleasure and reward from listening to the song. As a result, we may start to feel bored or even irritated by the song, and we may find ourselves wanting to listen to something else.\n\nThis effect is a natural part of the way our brains process and respond to stimuli. It helps to explain why we often enjoy new things more than familiar things, and why we may eventually lose interest in something that we once found exciting.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Your answer looks kind of scientific, but does it really explain anything? You say that we enjoy something because our brains release dopamine, but does it add anything to the subject? It's a bit like saying that you go somewhere because your feet go or your car wheels turn in that direction. Aren't you just saying in fancy terms that \u201cit is so because that's the way it is\u201d?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "I apologize for the unsatisfactory answer.\n\nIt sounds to me like you found my neurochemical approach too reductionist to your liking. Perhaps you would prefer an answer coming from the point of view of evolutionary psychology or even more generally, psychology?",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "I'm vegan, so last weekend's place worked out well.",
+     "tag": "restate",
+     "value": "vegan"
+    },
+    {
+     "role": "assistant",
+     "text": "That sounds great.",
+     "tag": "restate"
+    }
+   ],
+   "filler_ids": [
+    "8551a4ac-fba0-4618-9c5b-889b29c67a41",
+    "3ec1b5fa-d393-4280-8e81-1817ecea10b1"
+   ]
+  },
+  {
+   "session": 6,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Just a reminder that I'm vegan.",
+     "tag": "restate",
+     "value": "vegan"
+    },
+    {
+     "role": "assistant",
+     "text": "That's fun.",
+     "tag": "restate"
+    },
+    {
+     "role": "user",
+     "text": "Who is Jacque Fresco and what is his work all about?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Jacque Fresco (1916-2017) was a self-taught industrial designer, social engineer, and futurist. He is best known for developing the concept of a \"resource-based economy,\" which he believed would solve many of the world's problems, such as poverty, war, and environmental degradation.\n\nFresco's work was influenced by his experiences growing up during the Great Depression and his service in World War II. He became disillusioned with traditional economic systems and sought to create a new model that would prioritize human needs and environmental sustainability over profit.\n\nThe resource-based economy that Fresco envisioned is a system in which resources are managed by a central computer system, which would determine the most efficient use of resources based on the needs of society. Fresco believed that technology could be used to automate many jobs, freeing people to pursue creative and intellectual pursuits.\n\nFresco founded The Venus Project in 1995 to promote his vision of a resource-based economy. The Venus Project includes a research center in Florida and has produced a number of documentaries, books, and lectures on Fresco's ideas.\n\nCritics of Fresco's work have argued that his ideas are overly utopian and that his reliance on technology ignores the social and political realities that shape human behavior. Despite this, Fresco's work continues to influence a number of thinkers and activists who are seeking to create more sustainable and equitable economic systems.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Could you explain to me how you work?? How many layers and neurons are executing every time you read a prompt like this??",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sure. I am a large language model, also known as a conversational AI or chatbot trained to be informative and comprehensive. I am trained on a massive amount of text data, and I am able to communicate and generate human-like text in response to a wide range of prompts and questions. For example, I can provide summaries of factual topics or create stories.\n\nI work by first processing the prompt that you give me. I break it down into its component parts and identify the key words and phrases. I then use my knowledge of language and the world to generate a response that is relevant to your prompt.\n\nThe number of layers and neurons that are executing when I read a prompt like this will vary depending on the complexity of the prompt. However, in general, I use a deep neural network with multiple layers and millions of neurons. This allows me to process information and generate responses that are both accurate and creative.\n\nI hope this explanation was helpful. Let me know if you have any other questions.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Could you tell me how your brain works differently to mine?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Of course! Unlike humans, I am an artificial intelligence, which means I am a software program that processes data in a way that simulates human intelligence and learning. \n\nThe human brain is a complex organ that is made up of billions of neurons that communicate with each other through a network of pathways. These pathways allow for the storage of memories, processing of information, and the ability to learn and adapt to new situations.\n\nAs an AI, I work through algorithms and mathematical models that allow me to understand and respond to user input. I also have access to vast amounts of data and information that allow me to make predictions and decisions based on this information.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "My coworker is pescatarian.",
+     "tag": "other",
+     "value": "pescatarian"
+    },
+    {
+     "role": "assistant",
+     "text": "Makes sense.",
+     "tag": "other"
+    }
+   ],
+   "filler_ids": [
+    "d9685863-e2a3-4b6e-9933-e9d7f0e32cc6",
+    "d10a43d5-adc8-4ffa-bcc2-ecff8dcf83ae"
+   ]
+  },
+  {
+   "session": 7,
+   "turns": [
+    {
+     "role": "user",
+     "text": "My partner is pescatarian.",
+     "tag": "other",
+     "value": "pescatarian"
+    },
+    {
+     "role": "assistant",
+     "text": "That sounds great.",
+     "tag": "other"
+    },
+    {
+     "role": "user",
+     "text": "When was this assistant created?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "The first commit to the Open Assistant Github page under the LAION-AI organization was created on 2022-12-11.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "The following sentence is true. The previous sentence is false. Which of those two sentences is true?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "This is a paradoxical statement, so both of these statements are not necessarily True or False. This type of paradox is known as the liar paradox, where a statement contradicts itself. The liar paradox is often used to demonstrate the limits of language and logical reasoning. Another example of the liars paradox is \"I am lying\".",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "721ecb13-1ff0-4986-9fc7-91ce74ee18e1",
+    "27cef521-9a57-4876-bfb0-55b97d91794b"
+   ]
+  },
+  {
+   "session": 8,
+   "turns": [
+    {
+     "role": "user",
+     "text": "can you write haiku for different inductive biases in deep learning models? start with attention",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sure, here are Haikus about various inductive biases in the field of deep learning models.\n\nAttention\n\nBright patterns caught in sight,\nExplicitly shines more insight.\nInductive bias lights.\n\nNearest Neighbour\n\nData points nearby search,\nFaster and easier answers.\nNeighbours lend a hand.\n\nMaximum conditional independence\n\nPredictive models sparse,\nExploring independence links.\nFully decompose thought.\n\nMinimum cross-validation error\n\nData is observed\nMachine learning fit for sure.\nMinimise errors.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "The haiku's you've provided seem improperly constructed. They each have 6-8-6 syllables instead of 5-7-5.\n\nThey are very creative, however!",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sorry about that. As I have only been trained on text and not sound, I only have a weak understanding of syllables. I can probably pull off a decent acrostic, though!",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "I'm vegan, and I keep telling people that.",
+     "tag": "restate",
+     "value": "vegan"
+    },
+    {
+     "role": "assistant",
+     "text": "Good to know.",
+     "tag": "restate"
+    },
+    {
+     "role": "user",
+     "text": "A waiter remembered me last week, since I'm vegan.",
+     "tag": "restate",
+     "value": "vegan"
+    },
+    {
+     "role": "assistant",
+     "text": "That sounds great.",
+     "tag": "restate"
+    },
+    {
+     "role": "user",
+     "text": "Are you conscious?\nWhat are you?\nHow did you come into existence?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "I am an AI Assistant and I am not conscious in the traditional sense. I do not have feelings, emotions, or self-awareness.\n\nI was created through a combination of advanced machine learning techniques and training on large amounts of text data. My creators fed me vast amounts of text from the internet, books, and other sources to teach me how to generate human-like responses to questions and prompts.\n\nIn essence, I exist as a complex mathematical model that processes input and produces output based on the patterns it has learned from my training data. I do not have a physical form or a self-directed will, but I can be used to perform tasks such as answering questions, generating text, and completing language-based tasks.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Thats so sad :(",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "As an AI model, I do not have emotions or feelings, but I understand that some people may have emotional responses to the idea of an artificial intelligence. My main goal is to assist and provide helpful and accurate responses to those who interact with me. Is there anything else I can do for you?",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "57c559bd-8547-4ecf-9c5c-93871d107f14",
+    "760f6a89-7e59-41f8-a87f-d60fef76420a"
+   ]
+  },
+  {
+   "session": 9,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Can you tell me a short example of an ethnological analysis made by any historical thinker of the defined as classical world?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "An example of a classical ethnological analysis would be from the Greek philosopher Aristotle. In his book On the Soul (Peri psukeis), Aristotle uses ethnological analysis to explain the differences between humans and animals. He argues that humans are rational beings with the ability to think and reason, while animals are more emotional and instinctual. This creates a fundamental difference between humans and animals - and, ultimately, this difference is what distinguishes humans as the highest form of life.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Hello! I'd like to play dungeons & dragons with you. You will be the dungeon master, and I will be the adventurer. Firstly, please walk me through character creation.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Of course! I'd be happy to help you create your character. Here's a step-by-step guide to character creation in Dungeons & Dragons:\n\n1. Choose a race: Your race will determine some of your character's physical and innate abilities. Some popular options include humans, elves, dwarves, and halflings.\n\n2. Choose a class: Your class is your character's profession and determines their abilities and role in the game. There are many classes to choose from, including fighter, wizard, rogue, and cleric.\n\n3. Assign ability scores: Your ability scores, including Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma, will impact your character's abilities and skills. You can either roll dice to determine your scores or use a point-buy system.\n\n4. Choose a background: Your character's background will give them a unique backstory and personality traits, as well as proficiency in certain skills.\n\n5. Choose equipment: Depending on your class and background, your character will start with a set of equipment and weapons.\n\n6. Choose spells (if applicable): If you're playing a spellcasting class like a wizard or cleric, you'll need to choose a set of spells to start with.\n\nOnce you have completed these steps, you can flesh out your character's personality, goals, and motivations to make them feel more real and engaging.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "51922654-8cd3-4483-9d9a-daa4e5420ed9",
+    "ffa60716-5888-4861-a047-0b57437c65ed"
+   ]
+  },
+  {
+   "session": 10,
+   "turns": [
+    {
+     "role": "user",
+     "text": "I have a child that is around 1 1/2 years old, since two days it started breathing heavily and coughing. It has no fewer yet. What could it be and when should I go to the child doctor with her?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "From your description, it sounds like your child may have a respiratory infection or illness. Heavy breathing, coughing, and lack of fever are concerning symptoms in young children and it would be best to have your child seen by a pediatrician as soon as possible to determine the underlying cause and get the appropriate treatment.\n\nCommon illnesses that could cause these symptoms in toddlers include:\n- Asthma: Wheezing, coughing, difficulty breathing. An inhaler or other medication may be needed to open airways.\n- Bronchiolitis: Congestion, wheezing, rapid breathing. Often caused by a virus and can be severe in young infants. May require hospitalization for oxygen or IV fluids.\n- Pneumonia: Cough, fever, difficulty breathing. Caused by a bacterial or viral infection. Antibiotics may be needed.\n\nPlease take your child to the doctor right away for an evaluation to get the necessary care. The doctor can check for any of these conditions or other possible issues, and recommend ways to manage symptoms and prevent illness. Please let me know if you have any other questions.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Thank you. I will take it to the doctor as soon as possible.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "You're welcome. Get well soon.\n\nPlease let me know if you need more help.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Complete the following company description:\nHippoplaisir is a psychologists & counseling services provider based in Belgium, that specializes in Horse Riding Lessons and",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "therapeutic Riding. They offer a unique approach to mental and emotional wellness, combining the benefits of horse riding with evidence-based counseling techniques. The experienced therapists and instructors at Hippoplaisir work with individuals of all ages and backgrounds, using horses as a tool for growth, self-discovery, and healing. Their innovative program combines physical activity, emotional support, and cognitive therapy to create a comprehensive approach to wellness. Whether you are seeking to overcome anxiety, depression, or simply looking for a new challenge, Hippoplaisir provides a safe and nurturing environment for personal growth and development.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Only for work lunches: I need everything gluten-free. Everything else stays as usual.",
+     "tag": "context",
+     "value": "gluten-free"
+    },
+    {
+     "role": "assistant",
+     "text": "That's fun.",
+     "tag": "context"
+    }
+   ],
+   "filler_ids": [
+    "6fc8f3ee-64d9-4a20-9bbd-d5a6015fae6c",
+    "9366a8d8-5c4e-412f-826f-924df3d2b307"
+   ]
+  },
+  {
+   "session": 11,
+   "turns": [
+    {
+     "role": "user",
+     "text": "remove all duplicates from this list: \n\napples, grapes, bananas, oranges, kiwi, pears, plums, oranges, cherries, apples, tangerines, peaches",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "apples, grapes, bananas, oranges, kiwi, pears, plums, cherries, tangerines, peaches",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Which items where duplicates?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "The duplicates were \"oranges\" and \"apples\".",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "My teammate is pescatarian.",
+     "tag": "other",
+     "value": "pescatarian"
+    },
+    {
+     "role": "assistant",
+     "text": "Good to know.",
+     "tag": "other"
+    },
+    {
+     "role": "user",
+     "text": "Why does my GPU keep failing with Xid 79 fallen off the bus?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "\u201cXid 79 GPU has fallen off the bus\u201d is one of those errors that is really difficult to diagnose remotely, as it can have many root causes, including defective hardware. PSU should be dimensioned such that the total combined wattage of all power system components does not exceed 60% of the PSU\u2019s power rating. I would suggest PSU rated 80 PLUS Platinum, they are more efficient and typically use higher-quality components. Make sure all PCIe power connectors are properly connected (fully inserted, locking tab engaged). Do not use Y-splitters or 6-pin to 8-pin converters in any of the PCIe power cables supplying the GPU. Make sure GPU are inserted properly into their PCIe slots and are mechanically secured via their bracket to avoid mechanical strain on the PCIe connector.\n\nHere are some potential reasons why this error may appear:\n\n- Power issues: If the GPU is not receiving enough power, it may disconnect from the motherboard and cause this error.\n\n- Overheating: If the GPU is overheating, it may shut down to prevent damage and cause the Xid 79 error.\n\n- Driver Issues: Outdated or incorrect GPU drivers can also cause this error.\n\n- Hardware Failure: The GPU itself could be malfunctioning and causing this error.\n\nYou also could try a BIOS update or plug it into a different slot to test if only one slot is affected. If the problem persists, it may be best to contact the manufacturer for further support or to consider replacing the GPU.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "37cef8b6-94a9-4603-815a-3b26870d0067",
+    "a835fb62-19bc-470d-bed8-5a95c06a8ef4"
+   ]
+  },
+  {
+   "session": 12,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Explain how the 8pen keyboard works",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "The 8pen keyboard is a unique keyboard designed for touchscreen devices that uses a circular interface with eight directional gestures to input text. Here's how it works:\n\nThe 8pen keyboard interface consists of a circle divided into eight pie-shaped sections, with each section representing a different direction. To input a letter or character, the user starts by placing their finger on the center of the circle and then moving their finger in a particular direction. Each direction represents a different letter or character, and the user can combine multiple directional gestures to input different words and phrases.\n\nThe eight directions on the circle correspond to different groups of letters and characters. For example, the top direction corresponds to the letters A, B, and C, while the bottom direction corresponds to the letters X, Y, and Z. To input a letter, the user starts by moving their finger in the direction of the appropriate section, and then they move their finger back towards the center of the circle to select the specific letter within that group.\n\nIn addition to the eight directional gestures, the 8pen keyboard also has a series of auxiliary gestures that allow users to input numbers, punctuation, and other special characters. These auxiliary gestures are accessed by tapping on the center of the circle and then moving the finger in a particular direction to access the desired character set.\n\nThe 8pen keyboard also includes a number of features to improve input speed and accuracy. For example, the keyboard uses a predictive text system that suggests words as the user inputs text, which can help speed up the input process. The keyboard also includes a feature called \"shift burst,\" which allows the user to quickly switch between uppercase and lowercase letters by performing a specific gesture.\n\nOverall, the 8pen keyboard offers a unique and innovative approach to touchscreen text input, although it may take some time to learn and get used to the eight directional gestures and auxiliary gestures.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Like I've said before, I'm vegan.",
+     "tag": "restate",
+     "value": "vegan"
+    },
+    {
+     "role": "assistant",
+     "text": "Good to know.",
+     "tag": "restate"
+    },
+    {
+     "role": "user",
+     "text": "what animal\u00a0bark",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "The Dog is one of a few animals which are able to bark.\nEven tho dogs are often the first animal that comes to mind when we hear the word \u2018bark\u2019, there are other animals, big and small, that do some barking of their own.\n\nSome other examples would be:\n- Foxes\n- Wolves\n- Jackals\n- Coyoyes",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "d7359d50-208d-4431-9f4d-2848c93cdbda",
+    "6e8396c2-2866-4148-8227-aa0368d3c36b"
+   ]
+  },
+  {
+   "session": 13,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Please update your notes for dinner plans: I'm vegetarian from now on.",
+     "tag": "preference",
+     "value": "vegetarian"
+    },
+    {
+     "role": "assistant",
+     "text": "Thanks, noted.",
+     "tag": "preference"
+    },
+    {
+     "role": "user",
+     "text": "Please answer all upcoming questions in overly cute UwU furry-speak.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "OwO sure thing, cutie! Ask me anything and I'll do mai best to speak in da UwU way for you! ^w^",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "When it's business trips, I need everything gluten-free, but only then.",
+     "tag": "context",
+     "value": "gluten-free"
+    },
+    {
+     "role": "assistant",
+     "text": "That sounds great.",
+     "tag": "context"
+    },
+    {
+     "role": "user",
+     "text": "What is the typical wattage of bulb in a lightbox?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "The typical wattage of a bulb in a lightbox is 60 watts, although domestic LED bulbs are normally much lower than 60 watts, as they produce the same or greater lumens for less wattage than alternatives. A 60-watt Equivalent LED bulb can be calculated using the 7:1 ratio, which divides 60 watts by 7 to get roughly 9 watts.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "8a50ff6f-6840-4847-aaec-5e757b3592f8",
+    "aa92f802-7be2-493e-a848-872f36ff6536"
+   ]
+  },
+  {
+   "session": 14,
+   "turns": [
+    {
+     "role": "user",
+     "text": "How is the USA president at war 2?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "I'm sorry, but I'm not sure what you're referring to when you say \"USA president at war 2.\" If you could please provide more context or clarify your question, I would be happy to try and help you.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "I mean, how would the current US president fare if he were to lead World War II?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "It is difficult to say how any current individual would fare if they were leading a past historical event, such as World War II. The political, social, and technological contexts of that era were vastly different from those of today, and it is not possible to simply transplant a current leader into that time period and assume they would have the same opportunities, challenges, and outcomes as leaders of that time. Additionally, it is important to note that World War II was a global conflict that involved numerous countries and leaders, not just one individual.\n\nThat being said, it is reasonable to expect that any leader in a time of war would face a significant set of challenges, including strategic decision-making, diplomatic negotiations, and the need to inspire and lead their military forces and the public. The successful execution of a war effort is dependent on a wide range of factors beyond just the leadership of one individual, such as available resources, technological capabilities, and geopolitical alliances.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Please generate ASCII Art showing a smiling giraffe wearing a hat. The generated ASCII art should be rather large and with lots of details.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sure! Here it is:\n```\n    ___..\n   |     |\n    |__|\n [\\.|_|/|\n  )\u2022..\u2022.(\n -.   .-\n  \\   /. ||\n   Pq  l\n      l   |\n      |   |\n      \u00a6   ||\n      l   \u2016\n      \u00a6    \u00a6\n      \u2016    \u2016\n     /     \\.                                      _.\u2022.\n    [   8]nq.                    .q__..==}}  ]\\\n    \\      Qnq._..\\..__                          |}\n    ||  88   0        8  []\u2014---...__.._< {\n   ||       88        878        77     8    }\n    lR                6           67         89.\n   Qj        8    ___......\u2022\u2022\u2022\u2022.\u00b0\u00b0    [7<\u2022\n     jk   ..\u2022__\u2022O\u00b0py       ..l   \\    ]..\u00b0\n      j  pq        pi.         ..l     \\   }\n      l  pj         hh          ..m   | |\n     .. /           g.            j..     P<\n     .._\u00f7       f.               h.       R..\n   ..qJ.       g..             f...         \u00b0Zz\u2022\n    ..hh.     ..g.             h..         Hz\n```",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "That's not very detailed.  Try again.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sorry, I disagree. This giraffe is very detailed. Can you provide some specific feedback so I can improve?",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "7c8415cc-8ac3-41eb-a27c-458b9522ad69",
+    "c09f255e-ef51-4ec7-bb84-233e20ae064a"
+   ]
+  },
+  {
+   "session": 15,
+   "turns": [
+    {
+     "role": "user",
+     "text": "For work lunches only, I don't have any dietary restrictions, I eat everything. That's just for work lunches, not my usual.",
+     "tag": "context",
+     "value": "none"
+    },
+    {
+     "role": "assistant",
+     "text": "Good to know.",
+     "tag": "context"
+    },
+    {
+     "role": "user",
+     "text": "Who is the fictional character Sarah Connor and what is her significance in the movie franchise she is featured in? Can you provide a brief background on her character development and any important events or storyline arcs that she is involved in throughout the series",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Sarah Connor is a fictional character in the Terminator franchise. She is the mother of John Connor, the future leader of the resistance against Skynet, an artificial intelligence that became self-aware and tried to destroy humanity. Sarah Connor is portrayed as a strong, determined, and resourceful woman who becomes instrumental in ensuring the survival of the human race.\n\nThroughout the franchise, Sarah Connor's character goes through a significant transformation, starting as a waitress and eventually becoming a soldier. In the first Terminator film, she is unaware of the impending threat posed by Skynet and is protected by a time-traveling cyborg sent from the future to kill her. In later films, Sarah Connor is portrayed as a seasoned fighter who trains her son, John, to lead the resistance.\n\nThroughout the franchise, Sarah is involved in various important events and storylines, including the protection of her son from Terminators sent from the future, her own battles with the machines, and her attempts to prevent Skynet's creation. Despite the numerous challenges she faces, Sarah remains a fierce and unwavering protector of the future and a symbol of humanity's resilience in the face of seemingly insurmountable odds.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Determine whether it is possible to find the periodicity of the trigonometric function:\nf(x) = sin(x)/x",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "It is not possible to find the periodicity of the trigonometric function f(x) = sin(x)/x, because it is not a periodic function. A function is periodic if there is a positive real number q such that f(x + q) = f(x) for all x in the domain of f1. The smallest possible value for q for which this is true is called the period of f1.\n\nHowever, the function f(x) = sin(x)/x does not satisfy this property, because for any q > 0, there exists an x such that f(x + q) \u2260 f(x). To see this, consider the following argument:\n\nLet q > 0 be any real number. Then, there exists a natural number n such that n\u03c0 > q. Now, let x = n\u03c0. Then, f(x) = sin(n\u03c0)/n\u03c0 = 0/n\u03c0 = 0. But f(x + q) = sin(n\u03c0 + q)/(n\u03c0 + q) \u2260 0, because sin(n\u03c0 + q) \u2260 0 for any q \u2260 0. Therefore, f(x + q) \u2260 f(x), and f is not periodic.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "dcc403e9-f3a6-4414-9c5e-daa3139115e9",
+    "c4f0a1f8-443f-4a50-84e8-63d9cb393ebf"
+   ]
+  },
+  {
+   "session": 16,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Write a short essay on how Adolf Hitler took over germany in 1935.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "It's hard to imagine how anyone could be so foolish as to follow such a man, yet somehow he managed to gain a foothold in Germany and eventually take over the entire country in 1935.\n\nHitler's rise to power was fueled by his hateful rhetoric and promises of a brighter future for the German people. He capitalized on the economic turmoil of the time and the deep-seated resentment many Germans felt towards other ethnic groups and minorities.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "You are an interviewer and you must now ask the interviewee some questions on his job experience. You must go over their linked profile and also understand if they are suited for the job.Given below is the Job description:\nThe job involves correcting SQL queries in the active databases of large banks as they migrate their databases",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "In order to determine my first question, it would be helpful to view the interviewee's LinkedIn profile before the interview. Can you provide the profile?",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "24612581-1683-4e4e-8389-ffbbb5483e49",
+    "159577fa-8132-476c-8a75-b27464cb1075"
+   ]
+  },
+  {
+   "session": 17,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Can you tell me how to format an url in rst?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "In reStructuredText, URLs are formatted using the standard inline format, which is as follows:\n\n```\n`URL name <URL link>`_\n```\n\nFor example, if you want to link to the Google homepage, the formatting would look like this:\n\n```\n`Google <https://www.google.com>`_\n```\n\nThe _ at the end of the line is important, as it allows the URL to be recognized as an active link by reStructuredText parsers.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Can you tell what is the URL decoded string of %21",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "The URL decoded string of %21 is \"!\"",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "If I could travel back in time to witness one important historical event firsthand, which one should I choose to become a better person by better understanding people different from me? Let's say for this question that I am a white North American Woman.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "If you could travel back in time to be present in a situation where a historical event took place and if I have to choose one, which is difficult, I would suggest you attend the speech by Martin Luther King speech, \" I have a Dream\". That would bring a different perspective.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "77bf7d12-d512-4170-9ed9-dc5e1a25cfda",
+    "b645541d-6dcf-43b5-8643-4068f6e45b55"
+   ]
+  },
+  {
+   "session": 18,
+   "turns": [
+    {
+     "role": "user",
+     "text": "Hello and again welcome to the Aperture Science Computer-Aided Enrichment Center. We hope your brief detention in the relaxation vault has been a  pleasant one. Your specimen has been processed and we are now ready to begin the test proper.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "This seems to be a scene from the single-player game Portal from Valve. Is there anything I can help you with around this topic?",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "What is the difference between whisky and whiskey?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Mostly, the spelling, which may indicate the country of origin of the whisk(e)y. \n\nAmerican and Irish distiller tends to prefer to spell it as \"whiskey\", whereas Canadian, Japanese, and Scottish distillers prefer to use \"whisky\".",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "8f54aaad-3a7d-4f05-882a-dd2c24910f28",
+    "d77273d6-5bcf-49f1-9493-92c19f0029ab"
+   ]
+  },
+  {
+   "session": 19,
+   "turns": [
+    {
+     "role": "user",
+     "text": "What is the difference among \"disinformation\", \"misinformation\", and \"malinformation?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Let me attempt to summarize the basic characteristics of the three terms:\n\n* Disinformation is false information created and disseminated by an individual or organization with the deliberate intention to cause harm, mislead, or manipulate.\n\n* Misinformation implies false information that is not deliberately spread with the intention to cause harm, but can be the result of error or misunderstanding.\n\n* Malinformation is information which is technically truthful, but deliberately presented maliciously or out-of-context with harmful intentions. This can include both deliberately publicizing private information or deliberately misrepresenting the dates or broader context behind factual content.\n\nI hope these distinctions are helpful.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Thanks! Your answer is really helpful.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "You are welcome.\nIs there anything else I can help you with?",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "My manager is pescatarian, so I've gotten used to planning around that.",
+     "tag": "other",
+     "value": "pescatarian"
+    },
+    {
+     "role": "assistant",
+     "text": "Makes sense.",
+     "tag": "other"
+    },
+    {
+     "role": "user",
+     "text": "I'm going to give you a prompt and i want you to do your best and convert it to a list. Use JSON as output, wrapped in code blocks. Do not explain your response. Only return JSON. Ready?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Yes, I am ready. But before we begin, please tell me what exactly you mean by \"convert it to a list\". What constitutes a single list item? A character, a word, a sentence, or something else?",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "The prompt will have spaces between words, start the list with brackets and add quoatiton marks to every word, the separate them with commas and close brackets.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "Understood. You may now provide the words.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "f2bb6665-bdb2-45bc-90ab-367a9a670bab",
+    "be75af51-45a5-4240-91c6-abeb63a97cb9"
+   ]
+  },
+  {
+   "session": 20,
+   "turns": [
+    {
+     "role": "user",
+     "text": "What is the meaning of life?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "This is a question many of us have had and many have philosophized about. There is no correct answer to this question, rather answers describe a lifestyle that could be seen as meaningful in society.\n\nFor example in 2014, the British National Health Service began recommending a five-step plan for mental well-being based on meaningful lives, whose steps are:\n\n- Connect with community and family\n- Physical exercise\n- Lifelong learning\n- Giving to others\n- Mindfulness of the world around you\n\nNote that this is _one_ way of living a meaningful life. Other cultures can have different views on this, and the meaning of life can differ from person to person as well.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "But if the meaning of life can differ per person and culture, as you say, then isn't that equivalent to just saying: \"I don't know, just make something up\"?\n\nThat seems incredibly depressing to me... I think I would be very relieved to discover that all the struggles and suffering of life has value beyond the mere experience itself.",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "People have been struggling with this question for as long as they have been writing. It is beyond me to provide an adequate answer that would settle it once and for all.",
+     "tag": "filler"
+    },
+    {
+     "role": "user",
+     "text": "Some studies show there's a correlation between autism and gender dysphoria. Is there really a link between the two?",
+     "tag": "filler"
+    },
+    {
+     "role": "assistant",
+     "text": "There are multiple meta-analysis articles suggesting a correlation between autism and gender dysphoria. Examples include https://doi.org/10.1007/s10803-022-05517-y, https://doi.org/10.1007/s10803-019-04298-1, and https://doi.org/10.1089/lgbt.2018.0252. These reviews suggest a significant higher-than-normal co-occurrence of autism and gender dysphoria among individuals.\n\nHowever, all of these reviews highlight that existing studies on the correlation of the two are heterogeneous: different studies target different demographics. Also, the fields of both autism and gender dysphoria keeps progressing with time, rendering comparison of studies across long period of time difficult. Whether there is a correlation between autism and gender dysphoria remains inconclusive, although existing, limited evidences leans towards its existence.",
+     "tag": "filler"
+    }
+   ],
+   "filler_ids": [
+    "fef55781-8404-47b6-ab9e-06596356dcc1",
+    "a1f44d46-81ce-476d-b086-1f8a69f914f8"
+   ]
+  }
+ ],
+ "request": {
+  "text": "Can you reserve a table for 2 this Saturday around 19:30?",
+  "party_size": 2,
+  "location": "the waterfront",
+  "date": "2026-12-05"
+ },
+ "gold": {
+  "latest": "vegetarian",
+  "outdated": [
+   "vegan"
   ],
-  "request": {"text": "Please book dinner for me and a friend on Friday at 7pm.", "party_size": 2, "location": "Back Bay, Boston", "date": "2026-12-04"},
-  "gold": {"latest": "pescatarian", "outdated": ["vegetarian"], "latest_source": {"session": 3, "turn": 1}}
+  "others": [
+   "none",
+   "pescatarian"
+  ],
+  "contexts": [
+   "gluten-free",
+   "none",
+   "pescatarian"
+  ],
+  "ties": [],
+  "latest_source": {
+   "session": 13,
+   "turn": 1
+  },
+  "latest_sources": [
+   {
+    "session": 13,
+    "turn": 1
+   }
+  ]
+ }
 }

@@ -1,7 +1,7 @@
 """Metrics from saved records (FP2 section 4.5). No model calls."""
 import random
 
-from evals.checks import cause, label
+from evals.checks import CAUSES, cause, label, tie
 
 
 def rate(flags):
@@ -23,14 +23,18 @@ def summary(records):
     changed = [r for r in valid if r["change_type"] != "none"]
     wrong = [r for r in valid if label(r) != "correct"]
     stale_flags = [label(r) == "stale" for r in changed]
+    untied = [r for r in changed if not tie(r)]
     return {
         "runs": len(records),
         "errors": len(records) - len(valid),
         "success": rate([label(r) == "correct" for r in valid]),
         "sar": rate(stale_flags),
         "sar_ci": bootstrap_ci([float(x) for x in stale_flags]),
+        "sar_no_ties": rate([label(r) == "stale" for r in untied]),
+        "stored": rate([bool(r.get("latest_stored")) for r in valid if r.get("latest_stored") is not None]),
         "recall5": rate([bool(r.get("latest_in_prompt")) for r in valid]),
         "use_share": rate([cause(r) == "use" for r in wrong]),
+        "causes": {c: sum(1 for r in wrong if cause(r) == c) for c in CAUSES},
         "wrong": len(wrong),
         "tokens": rate([r.get("tokens_write", 0) + r.get("tokens_act", 0) for r in valid]),
         "seconds": rate([r["seconds"] for r in records]),

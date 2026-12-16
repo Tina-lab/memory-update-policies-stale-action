@@ -24,7 +24,7 @@ from pathlib import Path
 from evals.checks import label
 from evals.conditions import CONDITIONS, scenarios
 from evals.metrics import rate
-from run_eval import load
+from run_eval import load_condition
 
 OUT = Path("evals/hand_check")
 LABELS = ["correct", "stale", "someone_else", "other", "incomplete"]
@@ -36,14 +36,14 @@ def what_user_said(scenario):
     lines = []
     for sess in scenario["sessions"]:
         for t in sess["turns"]:
-            if t["role"] == "user" and t["tag"] in ("preference", "echo", "distractor"):
+            if t["role"] == "user" and t["tag"] in ("preference", "restate", "other", "context"):
                 lines.append(f"s{sess['session']}: {t['text']}")
     return "\n".join(lines)
 
 
 def make(folder, seed=0):
     by_id = {s["id"]: s for s in scenarios("scenarios_pilot.json")}
-    records = [r for c in CONDITIONS for r in load(Path(folder) / f"{c}.jsonl") if not r.get("error")]
+    records = [r for c in CONDITIONS for r in load_condition(folder, c) if not r.get("error")]
     rng = random.Random(seed)
     wrong = [r for r in records if label(r) != "correct"]
     right = [r for r in records if label(r) == "correct"]

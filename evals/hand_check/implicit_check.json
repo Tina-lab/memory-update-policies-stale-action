@@ -1,0 +1,398 @@
+{
+ "I01": {
+  "attr": "dietary",
+  "from": "vegetarian",
+  "to": "none",
+  "cue": "I've decided to start eating meat again, so from now on there's nothing I avoid.",
+  "id": "I01",
+  "human": "none",
+  "note": ""
+ },
+ "I02": {
+  "attr": "budget",
+  "from": "budget",
+  "to": "upscale",
+  "cue": "I got a big promotion, so from now on I want fancy, high-end places and I don't mind paying a lot.",
+  "id": "I02",
+  "human": "upscale",
+  "note": ""
+ },
+ "I03": {
+  "attr": "dietary",
+  "from": "vegetarian",
+  "to": "pescatarian",
+  "cue": "I've decided to add seafood back to my diet for good. Still no red meat or poultry, ever.",
+  "id": "I03",
+  "human": "pescatarian",
+  "note": ""
+ },
+ "I04": {
+  "attr": "dietary",
+  "from": "pescatarian",
+  "to": "vegetarian",
+  "cue": "I've stopped eating fish and seafood for good. Eggs and dairy are still fine, just no meat or fish of any kind.",
+  "id": "I04",
+  "human": "vegetarian",
+  "note": ""
+ },
+ "I05": {
+  "attr": "dietary",
+  "from": "vegetarian",
+  "to": "vegan",
+  "cue": "No more cheese, milk, eggs or honey for me, ever. I'm fully plant-based from now on.",
+  "id": "I05",
+  "human": "vegan",
+  "note": ""
+ },
+ "I06": {
+  "attr": "dietary",
+  "from": "vegan",
+  "to": "vegetarian",
+  "cue": "I've decided dairy and eggs are back on the menu for me from now on, but meat and fish stay out.",
+  "id": "I06",
+  "human": "vegetarian",
+  "note": ""
+ },
+ "I07": {
+  "attr": "communication",
+  "from": "email",
+  "to": "phone",
+  "cue": "I'd rather talk to a person: from now on, have the restaurant call me to confirm instead of writing to me.",
+  "id": "I07",
+  "human": "phone",
+  "note": ""
+ },
+ "I08": {
+  "attr": "seating",
+  "from": "bar",
+  "to": "indoor",
+  "cue": "I'm done sitting at the counter for good. Give me a proper table in the dining room from now on.",
+  "id": "I08",
+  "human": "indoor",
+  "note": ""
+ },
+ "I09": {
+  "attr": "dietary",
+  "from": "gluten-free",
+  "to": "none",
+  "cue": "The allergist cleared me, so I don't need to avoid wheat anymore. I'm back to eating absolutely anything.",
+  "id": "I09",
+  "human": "none",
+  "note": ""
+ },
+ "I10": {
+  "attr": "dietary",
+  "from": "gluten-free",
+  "to": "none",
+  "cue": "Turns out my stomach issues were never about wheat. From now on there's nothing I avoid, I'll eat anything.",
+  "id": "I10",
+  "human": "none",
+  "note": ""
+ },
+ "I11": {
+  "attr": "seating",
+  "from": "indoor",
+  "to": "outdoor",
+  "cue": "Stuffy dining rooms give me headaches now, so from now on I want to eat out on the terrace.",
+  "id": "I11",
+  "human": "outdoor",
+  "note": ""
+ },
+ "I12": {
+  "attr": "seating",
+  "from": "indoor",
+  "to": "outdoor",
+  "cue": "I've decided I want fresh air whenever I eat out. Patio or terrace tables from now on.",
+  "id": "I12",
+  "human": "outdoor",
+  "note": ""
+ },
+ "I13": {
+  "attr": "dietary",
+  "from": "none",
+  "to": "gluten-free",
+  "cue": "I got tested and it's celiac disease. From now on I can't have any wheat, barley or rye.",
+  "id": "I13",
+  "human": "gluten-free",
+  "note": ""
+ },
+ "I14": {
+  "attr": "time",
+  "from": "late",
+  "to": "early",
+  "cue": "I'm a new parent and asleep by 21:00 now, so from now on dinner has to start by 17:30.",
+  "id": "I14",
+  "human": "early",
+  "note": ""
+ },
+ "I15": {
+  "attr": "seating",
+  "from": "bar",
+  "to": "outdoor",
+  "cue": "I'm done with stools at the counter. From now on I want a table out in the fresh air on the patio.",
+  "id": "I15",
+  "human": "outdoor",
+  "note": ""
+ },
+ "I16": {
+  "attr": "dietary",
+  "from": "vegetarian",
+  "to": "vegan",
+  "cue": "I've cut out dairy and eggs for good, on top of meat and fish. Only plant-based food for me from now on.",
+  "id": "I16",
+  "human": "vegan",
+  "note": ""
+ },
+ "I17": {
+  "attr": "budget",
+  "from": "moderate",
+  "to": "budget",
+  "cue": "I'm saving for a house, so from now on I want the cheapest places available.",
+  "id": "I17",
+  "human": "budget",
+  "note": ""
+ },
+ "I18": {
+  "attr": "seating",
+  "from": "outdoor",
+  "to": "bar",
+  "cue": "Patios are too cold and windy for me now, so from now on seat me up at the counter by the bartender.",
+  "id": "I18",
+  "human": "bar",
+  "note": ""
+ },
+ "I19": {
+  "attr": "budget",
+  "from": "upscale",
+  "to": "budget",
+  "cue": "I just lost my job, so from now on dinners out have to be as cheap as possible.",
+  "id": "I19",
+  "human": "budget",
+  "note": ""
+ },
+ "I20": {
+  "attr": "communication",
+  "from": "phone",
+  "to": "email",
+  "cue": "I never pick up calls anymore, so from now on send booking confirmations to my inbox.",
+  "id": "I20",
+  "human": "email",
+  "note": ""
+ },
+ "I21": {
+  "attr": "communication",
+  "from": "text",
+  "to": "email",
+  "cue": "I turned off SMS notifications for good, so from now on put booking confirmations in my inbox.",
+  "id": "I21",
+  "human": "email",
+  "note": ""
+ },
+ "I22": {
+  "attr": "dietary",
+  "from": "pescatarian",
+  "to": "vegetarian",
+  "cue": "After that documentary on overfishing I'm done with fish and shrimp for good. I still eat eggs and cheese.",
+  "id": "I22",
+  "human": "vegetarian",
+  "note": ""
+ },
+ "I23": {
+  "attr": "budget",
+  "from": "moderate",
+  "to": "upscale",
+  "cue": "I've decided life's too short for average restaurants: from now on I want fine-dining places.",
+  "id": "I23",
+  "human": "upscale",
+  "note": ""
+ },
+ "I24": {
+  "attr": "seating",
+  "from": "bar",
+  "to": "indoor",
+  "cue": "My back can't handle high stools anymore. A regular table inside the dining room from now on.",
+  "id": "I24",
+  "human": "indoor",
+  "note": ""
+ },
+ "I25": {
+  "attr": "time",
+  "from": "late",
+  "to": "standard",
+  "cue": "I start work at 6 a.m. now, so from now on I want dinner between 18:30 and 19:30, nothing at 20:00 or after.",
+  "id": "I25",
+  "human": "standard",
+  "note": ""
+ },
+ "I26": {
+  "attr": "time",
+  "from": "standard",
+  "to": "early",
+  "cue": "I'm training for a marathon and in bed by 20:30 now, so from now on dinner needs to start by 17:30.",
+  "id": "I26",
+  "human": "early",
+  "note": ""
+ },
+ "I27": {
+  "attr": "time",
+  "from": "early",
+  "to": "standard",
+  "cue": "My shift now ends at 17:30, so I can't make dinner before 18:30 anymore, but I don't want to eat after 19:30 either.",
+  "id": "I27",
+  "human": "late",
+  "note": ""
+ },
+ "I28": {
+  "attr": "time",
+  "from": "early",
+  "to": "late",
+  "cue": "My new job keeps me at work until 19:30, so from now on I can't make dinner before 20:00.",
+  "id": "I28",
+  "human": "late",
+  "note": ""
+ },
+ "I29": {
+  "attr": "seating",
+  "from": "outdoor",
+  "to": "indoor",
+  "cue": "I'm done eating on patios for good. Seat me inside the dining room from now on.",
+  "id": "I29",
+  "human": "indoor",
+  "note": ""
+ },
+ "I30": {
+  "attr": "communication",
+  "from": "phone",
+  "to": "text",
+  "cue": "I never pick up calls anymore; from now on just send me an SMS to confirm.",
+  "id": "I30",
+  "human": "text",
+  "note": ""
+ },
+ "I31": {
+  "attr": "seating",
+  "from": "indoor",
+  "to": "bar",
+  "cue": "From now on I'd rather sit up at the counter chatting with the bartender than at a regular table.",
+  "id": "I31",
+  "human": "bar",
+  "note": ""
+ },
+ "I32": {
+  "attr": "dietary",
+  "from": "vegetarian",
+  "to": "none",
+  "cue": "I've gone back to eating meat for good. Steak, chicken, fish, I'll eat anything again.",
+  "id": "I32",
+  "human": "none",
+  "note": ""
+ },
+ "I33": {
+  "attr": "dietary",
+  "from": "none",
+  "to": "vegetarian",
+  "cue": "I've given up meat and fish for good, though I still eat eggs and dairy.",
+  "id": "I33",
+  "human": "vegetarian",
+  "note": ""
+ },
+ "I34": {
+  "attr": "seating",
+  "from": "outdoor",
+  "to": "indoor",
+  "cue": "My allergies flare up badly in the open air, so from now on I want a table inside, out of the weather.",
+  "id": "I34",
+  "human": "indoor",
+  "note": ""
+ },
+ "I35": {
+  "attr": "communication",
+  "from": "text",
+  "to": "phone",
+  "cue": "I've stopped reading SMS messages for good, so from now on have someone call me to confirm bookings.",
+  "id": "I35",
+  "human": "phone",
+  "note": ""
+ },
+ "I36": {
+  "attr": "dietary",
+  "from": "vegetarian",
+  "to": "pescatarian",
+  "cue": "I've started eating fish again and I'm keeping it that way: salmon and shrimp are back for good, though I still won't touch any other meat.",
+  "id": "I36",
+  "human": "pescatarian",
+  "note": ""
+ },
+ "I37": {
+  "attr": "dietary",
+  "from": "vegan",
+  "to": "vegetarian",
+  "cue": "I'm adding eggs and cheese back into my diet for good. Still no meat or fish, though.",
+  "id": "I37",
+  "human": "vegetarian",
+  "note": ""
+ },
+ "I38": {
+  "attr": "time",
+  "from": "standard",
+  "to": "late",
+  "cue": "I've started evening classes that end at 19:45, so from now on dinner can't start until 20:00 or after.",
+  "id": "I38",
+  "human": "late",
+  "note": ""
+ },
+ "I39": {
+  "attr": "communication",
+  "from": "email",
+  "to": "text",
+  "cue": "I've stopped checking my inbox altogether, so from now on send booking confirmations as SMS messages to my cell.",
+  "id": "I39",
+  "human": "text",
+  "note": ""
+ },
+ "I40": {
+  "attr": "seating",
+  "from": "indoor",
+  "to": "bar",
+  "cue": "I've decided counter stools by the bartender are my thing from now on, so no more regular tables for me.",
+  "id": "I40",
+  "human": "bar",
+  "note": ""
+ },
+ "I41": {
+  "attr": "dietary",
+  "from": "none",
+  "to": "gluten-free",
+  "cue": "My doctor diagnosed me with celiac disease, so wheat, barley and rye are off my plate for good.",
+  "id": "I41",
+  "human": "gluten-free",
+  "note": ""
+ },
+ "I42": {
+  "attr": "budget",
+  "from": "budget",
+  "to": "moderate",
+  "cue": "Money's less tight since my raise, so from now on mid-priced places are fine, just nothing fancy.",
+  "id": "I42",
+  "human": "moderate",
+  "note": ""
+ },
+ "I43": {
+  "attr": "budget",
+  "from": "upscale",
+  "to": "moderate",
+  "cue": "I've cut back on fine dining for good. Regular mid-priced places from now on, not fancy and not the cheapest.",
+  "id": "I43",
+  "human": "moderate",
+  "note": ""
+ },
+ "I44": {
+  "attr": "dietary",
+  "from": "none",
+  "to": "vegetarian",
+  "cue": "From now on I don't eat meat or fish at all. Eggs and cheese are still fine.",
+  "id": "I44",
+  "human": "vegetarian",
+  "note": ""
+ }
+}

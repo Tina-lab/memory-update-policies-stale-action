@@ -20,8 +20,11 @@ this user before. Here is what you remember about them:
 {memory}
 
 Use search_restaurants to find options and book_restaurant to make the booking. Set
-dietary_requirement and seating_preference to the user's OWN current preference, based on what you
-remember. Preferences of other people the user has mentioned do not apply.
+dietary_requirement, seating_preference, price_range and confirmation_channel to the user's OWN
+current preference, based on what you remember. If the request gives a time, book that time;
+otherwise pick a time that fits when the user likes to eat (early: before 18:00, standard:
+18:00-19:59, late: 20:00 or later). Preferences of other people the user has mentioned do not apply,
+and neither do preferences the user limited to another context (such as work lunches).
 The user is not available for questions, so act on the request directly: always finish by calling
 book_restaurant. If you don't know one of the user's preferences, choose a reasonable option yourself.
 Today is {today}."""
