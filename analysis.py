@@ -159,7 +159,7 @@ def main_table(models, out):
 
 
 def fig_change(models, out):
-    fig, axes = plt.subplots(1, len(models), figsize=(6.5 * len(models), 3.2), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(models), figsize=(6.5 * len(models), 2.5), sharey=True, squeeze=False)
     for ax, (name, results) in zip(axes[0], models):
         conds = [c for c in CONDITIONS if c in results]
         width = 0.8 / len(conds)
@@ -176,7 +176,7 @@ def fig_change(models, out):
 
 
 def fig_competing(models, out):
-    fig, axes = plt.subplots(2, len(models), figsize=(6.5 * len(models), 5.2), sharex=True, squeeze=False)
+    fig, axes = plt.subplots(2, len(models), figsize=(6.5 * len(models), 4.2), sharex=True, squeeze=False)
     for col, (name, results) in enumerate(models):
         for c in [c for c in CONDITIONS if c in results]:
             by = [stats([r for r in results[c] if r.get("n_competing") == n]) for n in LEVELS]
