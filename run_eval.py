@@ -32,6 +32,12 @@ def load(path):
     return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
 
+def load_condition(folder, condition):
+    """All records for a condition: <condition>.jsonl plus any shard files <condition>-<k>.jsonl."""
+    folder = Path(folder)
+    return [r for p in [folder / f"{condition}.jsonl", *sorted(folder.glob(f"{condition}-*.jsonl"))] for r in load(p)]
+
+
 def run_condition(model, model_name, condition, scenario_set, n_runs, path, memory_llm, embedder, pause=0):
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {(r["scenario"], r["run"]) for r in load(path)}
@@ -56,6 +62,8 @@ def main():
     parser.add_argument("--runs", type=int, default=1, help="runs of each scenario")
     parser.add_argument("--tasks", help="comma-separated scenario ids; all if left out")
     parser.add_argument("--pause", type=float, default=0, help="seconds between runs, for rate limits")
+    parser.add_argument("--shard", help="k/n: run every n-th scenario starting at k (0-based), saved to "
+                                        "<condition>-<k>.jsonl, so n processes can share a condition")
     args = parser.parse_args()
     load_dotenv()
 
@@ -64,10 +72,15 @@ def main():
         keep = set(args.tasks.split(","))
         scenario_set = [s for s in scenario_set if s["id"] in keep]
 
+    suffix = ""
+    if args.shard:
+        k, n = (int(x) for x in args.shard.split("/"))
+        scenario_set, suffix = scenario_set[k::n], f"-{k}"
+
     model, memory_llm, embedder = load_model(args.model), load_model(MEMORY_MODEL), CloudflareEmbeddings()
     conditions = list(CONDITIONS) if args.condition == "all" else [args.condition]
     for c in conditions:
-        path = Path("results") / args.set / model_folder(args.model) / f"{c}.jsonl"
+        path = Path("results") / args.set / model_folder(args.model) / f"{c}{suffix}.jsonl"
         run_condition(model, args.model, c, scenario_set, args.runs, path, memory_llm, embedder, args.pause)
         print(f"{c}: done -> {path}")
 

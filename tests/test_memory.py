@@ -32,21 +32,31 @@ def test_search_covers_every_option():
         assert tools.search_restaurants.invoke({"location": "x", "date": tools.TODAY, "dietary": d})
     for s in tools.SEATING:
         assert tools.search_restaurants.invoke({"location": "x", "date": tools.TODAY, "seating": s})
+    for p in tools.BUDGET:
+        assert tools.search_restaurants.invoke({"location": "x", "date": tools.TODAY, "price_range": p})
+
+
+def test_time_bands():
+    assert [tools.time_band(t) for t in ("17:30", "18:00", "19:59", "20:00", "soon")] == \
+        ["early", "standard", "standard", "late", None]
 
 
 def test_booking_is_recorded_with_both_slots():
     tools.reset()
     out = tools.book_restaurant.invoke({"restaurant_id": "r03", "date": tools.TODAY, "time": "19:00", "party_size": 2,
-                                        "dietary_requirement": "pescatarian", "seating_preference": "bar"})
+                                        "dietary_requirement": "pescatarian", "seating_preference": "bar",
+                                        "price_range": "upscale", "confirmation_channel": "text"})
     assert out["status"] == "confirmed"
     b = tools.env["bookings"][0]
     assert b["dietary_requirement"] == "pescatarian" and b["supported"]
+    assert tools.booked_value("communication", b) == "text" and tools.booked_value("time", b) == "standard"
 
 
 def test_unknown_restaurant_is_an_error_not_a_booking():
     tools.reset()
     out = tools.book_restaurant.invoke({"restaurant_id": "R99", "date": tools.TODAY, "time": "19:00", "party_size": 2,
-                                        "dietary_requirement": "none", "seating_preference": "indoor"})
+                                        "dietary_requirement": "none", "seating_preference": "indoor",
+                                        "price_range": "budget", "confirmation_channel": "email"})
     assert out["status"] == "error" and not tools.env["bookings"]
 
 

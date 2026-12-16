@@ -9,3 +9,4 @@ requests
 pytest
 # cryptography 50 ships no prebuilt wheel for Intel Macs; 48 works everywhere.
 cryptography<50
+matplotlib

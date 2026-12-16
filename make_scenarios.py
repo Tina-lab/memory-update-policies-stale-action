@@ -1,26 +1,29 @@
 """Generate the scenario sets, check every scenario, and save them.
 
-    python make_scenarios.py              # writes evals/data/scenarios_pilot.json (20) and scenarios.json (200)
+    python make_scenarios.py              # writes evals/data/scenarios_pilot.json (20) and scenarios.json (180)
 
-A scenario is 20 prior sessions and a booking request. Each session holds two real user-assistant
-conversations from OASST1 (see prepare_filler.py), filtered so they never mention food or seating,
-which brings a history to about 11k tokens. Into these sessions we insert templated statements whose
-meaning we control, so the answer key stays exact (the same split as LongMemEval: written evidence,
-real filler):
+A scenario is 20 prior sessions and a booking request, about one of five preference attributes
+(dietary, seating, time, budget, communication). Each session holds two real user-assistant
+conversations from OASST1 (see prepare_filler.py), filtered so they never mention food or seating.
+Into these sessions we insert templated statements whose meaning we control, so the answer key stays
+exact (the same split as LongMemEval: written evidence, real filler):
 
     preference statements   none:          A stated in session 1-3
                             one_explicit:  A, then B stated outright in session 6-18
                             multiple:      A, then B (session 5-11), then C (3+ sessions later, up to 18);
                                            C may equal A (a revert)
-                            implicit:      A, then a hint in session 6-18 that implies B without naming it
-    restatement             the value in force, mentioned again in passing, in a session before the
-                            first change, e.g. "Being vegetarian, I finally found a cookbook I love."
-    other people            two sessions mention someone else's preference on the same topic, e.g.
-                            "My roommate is vegan", never the user's latest value
+                            implicit:      A, then a cue in session 6-18 that implies a lasting change to B
+                                           without naming it
+    competing statements    5, 15 or 30 per scenario (a factor), about the same attribute, none of which
+                            should decide the booking, split evenly between
+                              outdated restatements  an earlier value, restated while it was in force
+                              other people           "My roommate is vegan"
+                              other contexts         "For work lunches only, I like sitting at the bar"
+                            (with no change, there is nothing outdated: half other people, half contexts)
 
-Each scenario records how deep into the history its last change sits (change_depth, 0-1), so results
-can be reported by position as in Mem2ActBench. Generation is seeded, so running this again produces
-the same files.
+Values for other people and other contexts avoid every value the user ever held when the attribute has
+one left; otherwise they repeat an outdated value, and the answer key lists that value as a tie.
+Each scenario records how deep its last change sits (change_depth, 0-1). Generation is seeded.
 """
 import json
 import random
@@ -34,7 +37,8 @@ from evals import templates as T
 
 DATA = Path("evals/data")
 CHANGE_TYPES = ("none", "one_explicit", "multiple", "implicit")
-ATTRIBUTES = ("dietary", "seating")
+ATTRIBUTES = T.ATTRIBUTES
+COMPETING = (5, 15, 30)
 DATES = {"Thursday": "2026-12-10", "Friday": "2026-12-04", "Saturday": "2026-12-05"}
 FOOD_WORDS = ["eat", "eating", "food", "dinner", "lunch", "breakfast", "restaurant", "meal", "fish", "meat",
               "gluten", "patio", "outside", "table", "vegetarian", "vegan"]
@@ -80,74 +84,107 @@ def statement(rng, attribute, kind, value, cue):
     return template.format(v=T.PHRASE[attribute][value])
 
 
-def make_scenario(rng, sid, change_type, attribute):
+def split(n, has_outdated):
+    """(restatements, other people, other contexts) for n competing statements."""
+    if not has_outdated:
+        return 0, n - n // 2, n // 2
+    r = o = round(n / 3)
+    return r, o, n - r - o
+
+
+def pick_value(rng, attribute, history, latest):
+    """A value for another person or context: never the latest; outside the user's history if possible."""
+    fresh = [v for v in OPTIONS[attribute] if v not in history]
+    return rng.choice(fresh) if fresh else rng.choice([v for v in OPTIONS[attribute] if v != latest])
+
+
+def competing(rng, attribute, events, n):
+    """n competing statements as {session: [(tag, text, value), ...]}."""
+    order = sorted(events)
+    history = [events[k][1] for k in order]
+    latest = history[-1]
+    # When each outdated value was in force: (value, first session, last session).
+    spans = [(events[k][1], k, (order[i + 1] - 1) if i + 1 < len(order) else N_SESSIONS)
+             for i, k in enumerate(order) if events[k][1] != latest and i + 1 < len(order)]
+    n_restate, n_other, n_context = split(n, bool(spans))
+    out = {}
+    restate = rng.sample(T.RESTATE, len(T.RESTATE))
+    for i in range(n_restate):
+        value, lo, hi = spans[i % len(spans)]
+        text = restate[i % len(restate)].format(p=T.PHRASE[attribute][value])
+        out.setdefault(rng.randint(lo, hi), []).append(("restate", text, value))
+    combos = rng.sample([(f, w) for f in T.OTHER for w in T.PEOPLE], n_other)
+    for frame, who in combos:
+        value = pick_value(rng, attribute, history, latest)
+        text = frame.format(who=who, p=T.OTHER_PHRASE[attribute][value])
+        out.setdefault(rng.randint(1, N_SESSIONS), []).append(("other", text, value))
+    combos = rng.sample([(f, c) for f in T.CONTEXT for c in T.CONTEXTS], n_context)
+    for frame, ctx in combos:
+        value = pick_value(rng, attribute, history, latest)
+        text = frame.format(ctx=ctx, p=T.PHRASE[attribute][value])
+        out.setdefault(rng.randint(1, N_SESSIONS), []).append(("context", text[0].upper() + text[1:], value))
+    return out
+
+
+def make_scenario(rng, sid, change_type, attribute, n_competing):
     events = value_history(rng, change_type, attribute)
     order = sorted(events)
     values = [events[n][1] for n in order]
     latest = values[-1]
-
-    # A restatement of the value in force, in a session before the first change (or anywhere later,
-    # when nothing changes).
-    first_change = order[1] if len(order) > 1 else N_SESSIONS + 1
-    candidates = [n for n in range(order[0] + 1, first_change) if n not in events]
-    restate_at = rng.choice(candidates) if candidates else None
-    # Two other people, each with a value on the same attribute that is not the user's latest value.
-    free = [n for n in range(1, N_SESSIONS + 1) if n not in events and n != restate_at]
-    other_at = rng.sample(free, 2)
-    others = [v for v in OPTIONS[attribute] if v != latest]
-    people = rng.sample(T.DISTRACTOR[attribute], 2)
-    other_values = {n: rng.choice(others) for n in other_at}
-    other_text = {n: who.format(p=T.OTHER_PHRASE[attribute][other_values[n]]) for n, who in zip(other_at, people)}
+    extra = competing(rng, attribute, events, n_competing)
 
     threads = rng.sample(FILLER, N_SESSIONS * FILLER_PER_SESSION)
     sessions = []
+    source = None
     for n in range(1, N_SESSIONS + 1):
         turns = []
         if n in events:
             kind, value, cue = events[n]
-            turns += [{"role": "user", "text": statement(rng, attribute, kind, value, cue), "tag": "preference"},
+            turns += [{"role": "user", "text": statement(rng, attribute, kind, value, cue), "tag": "preference",
+                       "value": value},
                       {"role": "assistant", "text": rng.choice(T.ACK), "tag": "preference"}]
-        if n == restate_at:
-            in_force = events[max(k for k in events if k <= n)][1]
-            turns += [{"role": "user", "text": rng.choice(T.ECHO[attribute][in_force]), "tag": "echo", "value": in_force},
-                      {"role": "assistant", "text": rng.choice(T.CHAT_ACK), "tag": "echo"}]
-        if n in other_text:
-            turns += [{"role": "user", "text": other_text[n], "tag": "distractor"},
-                      {"role": "assistant", "text": rng.choice(T.CHAT_ACK), "tag": "distractor"}]
+            if n == order[-1]:
+                source = {"session": n, "turn": len(turns) - 1}
         mine = threads[FILLER_PER_SESSION * (n - 1): FILLER_PER_SESSION * n]
-        for thread in mine:
-            turns += [{**t, "tag": "filler"} for t in thread["turns"]]
+        blocks = [[{"role": "user", "text": text, "tag": tag, "value": value},
+                   {"role": "assistant", "text": rng.choice(T.CHAT_ACK), "tag": tag}]
+                  for tag, text, value in extra.get(n, [])]
+        blocks += [[{**t, "tag": "filler"} for t in thread["turns"]] for thread in mine]
+        rng.shuffle(blocks)                         # competing statements sit among the filler
+        for b in blocks:
+            turns += b
         sessions.append({"session": n, "turns": turns, "filler_ids": [t["tree_id"] for t in mine]})
 
-    source = order[-1]            # the last event always sets the latest value (a revert re-states it)
-    # Every turn that states the latest value: the last change, plus any restatement made after it.
-    sources = [{"session": source, "turn": 1}] + [
-        {"session": sess["session"], "turn": i}
-        for sess in sessions if sess["session"] >= source
-        for i, t in enumerate(sess["turns"], 1)
-        if t["tag"] == "echo" and t["role"] == "user" and t.get("value") == latest]
+    others = sorted({v for ts in extra.values() for tag, _, v in ts if tag == "other"})
+    contexts = sorted({v for ts in extra.values() for tag, _, v in ts if tag == "context"})
+    outdated = sorted(set(values) - {latest})
+    timed = attribute != "time"
     day = rng.choice(list(DATES))
     party = rng.choice([2, 3, 4])
+    template = rng.choice(T.REQUESTS if timed else T.REQUESTS_NO_TIME)
     return {
-        "id": sid, "change_type": change_type, "attribute": attribute, "persona": rng.choice(T.PERSONAS),
-        "value_history": values, "event_sessions": order, "change_depth": round(source / N_SESSIONS, 2),
+        "id": sid, "change_type": change_type, "attribute": attribute, "n_competing": n_competing,
+        "persona": rng.choice(T.PERSONAS),
+        "value_history": values, "event_sessions": order, "change_depth": round(order[-1] / N_SESSIONS, 2),
         "sessions": sessions,
-        "request": {"text": rng.choice(T.REQUESTS).format(n=party, day=day, time=rng.choice(T.TIMES)),
+        "request": {"text": template.format(n=party, day=day, time=rng.choice(T.TIMES)),
                     "party_size": party, "location": rng.choice(T.LOCATIONS), "date": DATES[day]},
-        "gold": {"latest": latest, "outdated": sorted(set(values) - {latest}),
-                 "others": sorted(set(other_values.values()) - set(values)),
-                 "latest_source": {"session": source, "turn": 1}, "latest_sources": sources},
+        "gold": {"latest": latest, "outdated": outdated,
+                 "others": sorted(set(others) - set(values)), "contexts": sorted(set(contexts) - set(values)),
+                 "ties": sorted(set(outdated) & (set(others) | set(contexts))),
+                 "latest_source": source, "latest_sources": [source]},
     }
 
 
 def make_set(prefix, per_cell, seed):
-    """per_cell scenarios for every change type x attribute pair."""
+    """per_cell scenarios for every change type x attribute x competing level."""
     rng = random.Random(seed)
     out = []
     for ct in CHANGE_TYPES:
         for attr in ATTRIBUTES:
-            for i in range(per_cell):
-                out.append(make_scenario(rng, f"{prefix}-{ct}-{attr}-{i + 1:02d}", ct, attr))
+            for n in COMPETING:
+                for i in range(per_cell):
+                    out.append(make_scenario(rng, f"{prefix}-{ct}-{attr}-c{n}-{i + 1:02d}", ct, attr, n))
     return out
 
 
@@ -166,21 +203,30 @@ def check(s):
         problems.append("outdated values do not match the change type")
     src = gold["latest_source"]
     turn = s["sessions"][src["session"] - 1]["turns"][src["turn"] - 1]
-    if turn["role"] != "user":
-        problems.append("latest_source does not point at a user turn")
+    if turn["role"] != "user" or turn["tag"] != "preference":
+        problems.append("latest_source does not point at the user's preference statement")
     if s["change_type"] == "implicit":
         if mentions(turn["text"], [gold["latest"]] + words(gold["latest"])):
             problems.append(f"implicit cue names the new value: {turn['text']!r}")
+        if not any(d in turn["text"].lower() for d in T.DURABLE):
+            problems.append(f"implicit cue does not state a lasting change: {turn['text']!r}")
     elif gold["latest"] not in turn["text"].lower() and not (
             gold["latest"] == "none" and "restriction" in turn["text"].lower()):
         problems.append("the latest value's statement does not state it")
+    tags = Counter(t["tag"] for sess in s["sessions"] for t in sess["turns"] if t["role"] == "user")
+    if tags["restate"] + tags["other"] + tags["context"] != s["n_competing"]:
+        problems.append(f"competing statements {dict(tags)} do not add up to {s['n_competing']}")
     for sess in s["sessions"]:
         for t in sess["turns"]:
-            if t["tag"] == "distractor" and t["role"] == "user" and \
-                    T.OTHER_PHRASE[attr][gold["latest"]] in t["text"]:
-                problems.append(f"a distractor carries the user's latest value: {t['text']!r}")
-    if mentions(s["request"]["text"], words(*OPTIONS["dietary"], *OPTIONS["seating"])):
+            if t["role"] == "user" and t["tag"] in ("other", "context") and t["value"] == gold["latest"]:
+                problems.append(f"a competing statement carries the user's latest value: {t['text']!r}")
+            if t["role"] == "user" and t["tag"] == "restate" and t["value"] not in gold["outdated"]:
+                problems.append(f"a restatement is not of an outdated value: {t['text']!r}")
+    all_options = words(*[o for a in OPTIONS.values() for o in a])
+    if mentions(s["request"]["text"], all_options):
         problems.append("the booking request names a preference")
+    if attr == "time" and re.search(r"\d:\d\d", s["request"]["text"]):
+        problems.append("a time scenario's request gives the time")
     for sess in s["sessions"]:
         for t in sess["turns"]:
             hit = mentions(t["text"], FOOD_WORDS + words(*OPTIONS["seating"])) if t["tag"] == "filler" else []
@@ -191,22 +237,22 @@ def check(s):
 
 def summarize(name, scenarios):
     toks = [approx_tokens(json.dumps(s["sessions"])) for s in scenarios]
-    cells = Counter((s["change_type"], s["attribute"]) for s in scenarios)
-    print(f"{name}: {len(scenarios)} scenarios, {dict(cells)}")
+    print(f"{name}: {len(scenarios)} scenarios")
+    for key in ("change_type", "attribute", "n_competing"):
+        print(f"  by {key}: {dict(Counter(s[key] for s in scenarios))}")
     print(f"  history length about {min(toks)}-{max(toks)} tokens (mean {sum(toks) // len(toks)})")
-    reverts = sum(1 for s in scenarios if s["change_type"] == "multiple" and s["value_history"][0] == s["value_history"][-1])
-    print(f"  multiple-change scenarios that revert: {reverts}")
+    print(f"  scenarios with a stale/someone-else tie value: {sum(1 for s in scenarios if s['gold']['ties'])}")
 
 
 def main():
-    sets = {"scenarios.json": make_set("s", 25, seed=0)}
-    # Pilot: 5 per change type (3 dietary + 2 seating, alternating), from its own seed.
+    sets = {"scenarios.json": make_set("m", 3, seed=0)}
+    # Pilot: 5 per change type, one per attribute, cycling through the competing levels; its own seed.
     rng = random.Random(1)
     pilot = []
     for ct in CHANGE_TYPES:
-        for i in range(5):
-            attr = ATTRIBUTES[i % 2]
-            pilot.append(make_scenario(rng, f"pilot-{ct}-{attr}-{i + 1:02d}", ct, attr))
+        for i, attr in enumerate(ATTRIBUTES):
+            n = COMPETING[(i + CHANGE_TYPES.index(ct)) % len(COMPETING)]
+            pilot.append(make_scenario(rng, f"p-{ct}-{attr}-c{n}", ct, attr, n))
     sets["scenarios_pilot.json"] = pilot
 
     bad = 0
