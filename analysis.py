@@ -169,8 +169,9 @@ def fig_change(models, out):
         ax.set_xticks([i + width * (len(conds) - 1) / 2 for i in range(3)], [CHANGE_NAMES[ch] for ch in CHANGES[1:]])
         ax.set_title(name)
         ax.set_ylabel("Stale-action rate (%)")
-    axes[0][0].legend(fontsize=8, frameon=False)
-    fig.tight_layout()
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), fontsize=9, frameon=False)
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     fig.savefig(out / "fig_change.pdf")
     plt.close(fig)
 
@@ -188,8 +189,9 @@ def fig_competing(models, out):
         axes[1][col].set_ylabel("Latest-fact recall@5 (%)")
         axes[1][col].set_xlabel("Competing memories")
         axes[1][col].set_xticks(LEVELS)
-    axes[0][0].legend(fontsize=8, frameon=False)
-    fig.tight_layout()
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), fontsize=9, frameon=False)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(out / "fig_competing.pdf")
     plt.close(fig)
 
